@@ -11,7 +11,7 @@ A complete reference for building policy-first AI — from visual explainers to 
 | Repo | What It Is |
 |------|-----------|
 | [agentlens](https://github.com/jk1224-23/agentlens) | 🎨 Animated visual guide — 10 agent patterns, 19 concepts |
-| [ai-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) | 🏛️ Policy-first design — HITL, governance, compliance, threat model |
+| [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture) | 🏛️ Policy-first design — HITL, governance, compliance, threat model |
 | [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) | ⚙️ Runnable code — config-driven policy, tool contracts, audit trail |
 | [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) | 🔧 Backend reference — 53 docs, startup to enterprise |
 
