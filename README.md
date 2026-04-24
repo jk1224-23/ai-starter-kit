@@ -27,7 +27,7 @@ The LLM is not trusted to make decisions about what it can do. A policy engine d
 
 ## The Platform
 
-Four repos, each with a distinct purpose:
+Five repos, each with a distinct purpose:
 
 ### 1. [agentlens](https://github.com/jk1224-23/agentlens) — Understand the patterns
 **Start here.** Animated visual guide to 10 agent patterns and 19 core concepts. Built in D3.js — no framework, no build step, single HTML file.
@@ -69,6 +69,20 @@ Best for: Engineers building governed AI systems. Understanding how config becom
 Production JS/TS reference architecture covering AI integration, session management, security, observability, and scaling patterns. 53 documents from startup to enterprise.
 
 Best for: Backend engineers integrating AI into existing JS/TS systems.
+
+---
+
+### 5. [ai-sdlc](https://github.com/jk1224-23/ai-sdlc) — The development process
+13-phase framework for integrating AI agents into software delivery. Documents where AI proposes, where humans decide, and how to measure every phase. From requirements through production observability.
+
+Best for: Engineering teams, architects, and PMs standardizing how AI participates in their SDLC.
+
+**Key sections:**
+- All 13 phases documented with patterns, anti-patterns, checklists
+- Human gates and decision points — where AI stops
+- Adoption roadmap — pilot to enterprise scale
+- Worked examples — features end-to-end through all phases
+- Templates — specs, ADRs, eval harnesses
 
 ---
 
@@ -133,9 +147,12 @@ This platform does not cover:
 | ai-reference-architecture | ✅ Live |
 | ai-reference-implementation | ✅ Live |
 | js-reference-architecture | ✅ Live |
+| ai-sdlc | ✅ Live |
 
 ---
 
 ## Contributing
 
 All repos are open for issues and discussions. If you find a pattern missing, a diagram unclear, or a pitfall not documented — open an issue in the relevant repo.
+
+For the SDLC repo, start with [README](https://github.com/jk1224-23/ai-sdlc) or explore the [13 phases](https://github.com/jk1224-23/ai-sdlc/tree/main/phases).
