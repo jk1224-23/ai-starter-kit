@@ -1,4 +1,4 @@
-# AI Architecture Platform
+# Enterprise AI Architecture Starter Kit
 
 > Policy-first AI systems for regulated domains — design, implementation, and governance in one platform.
 
@@ -13,7 +13,7 @@ Most AI systems fail in production not because the model is wrong, but because:
 - Humans aren't in the loop when they should be
 - Nobody defined what "in control" means
 
-This platform is a complete reference for building AI systems where **architecture enforces governance** — not prompts.
+This platform provides reference guidance for building AI systems where **architecture enforces governance** — not prompts.
 
 ---
 
@@ -27,10 +27,22 @@ The LLM is not trusted to make decisions about what it can do. A policy engine d
 
 ## The Platform
 
-Five repos, each with a distinct purpose:
+### Core adoption path
+
+| Step | Repository | Outcome |
+|---|---|---|
+| 1. Orient | This starter kit | Select the use case, scope and adoption path. |
+| 2. Design | [AI Reference Architecture](https://github.com/jk1224-23/ai-reference-architecture) | Understand architecture decisions, controls and production acceptance criteria. |
+| 3. Implement | [AI Reference Implementation](https://github.com/jk1224-23/ai-reference-implementation) | Run the minimal policy-first control plane and validate behavior. |
+
+Start with the architecture, then run the implementation using its [local quickstart](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/README.md). Keep the demo limited to synthetic data. Before extending it, define identity boundaries, data permissions, tool contracts, approval requirements, evaluation gates and rollback criteria. The starter kit is an adoption guide, not a standalone runtime or production-ready framework.
+
+### Repository catalog
+
+The following repositories provide core and optional supporting resources:
 
 ### 1. [agentlens](https://github.com/jk1224-23/agentlens) — Understand the patterns
-**Start here.** Animated visual guide to 10 agent patterns and 19 core concepts. Built in D3.js — no framework, no build step, single HTML file.
+Optional visual companion. Animated visual guide to 10 agent patterns and 19 core concepts. Built in D3.js — no framework, no build step, single HTML file.
 
 Best for: Understanding agent orchestration visually before reading the code.
 
@@ -52,7 +64,7 @@ Best for: Architects designing governed AI systems. Understanding the *why* behi
 ---
 
 ### 3. [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) — The running code
-Config-driven reference implementation. Every architecture decision in repo 2 is reflected in runnable YAML and Python. Policy is external, versioned, and validated.
+Config-driven reference implementation. Selected architecture decisions are demonstrated in runnable YAML and Python; production controls require further implementation and validation. Policy is external, versioned, and validated.
 
 Best for: Engineers building governed AI systems. Understanding how config becomes control.
 
@@ -72,7 +84,7 @@ Best for: Backend engineers integrating AI into existing JS/TS systems.
 
 ---
 
-### 5. [ai-sdlc](https://github.com/jk1224-23/ai-sdlc) — The development process
+### 5. [ai-sdlc-reference](https://github.com/jk1224-23/ai-sdlc-reference) — The development process
 13-phase framework for integrating AI agents into software delivery. Documents where AI proposes, where humans decide, and how to measure every phase. From requirements through production observability.
 
 Best for: Engineering teams, architects, and PMs standardizing how AI participates in their SDLC.
@@ -144,10 +156,10 @@ This platform does not cover:
 | Repo | Status |
 |------|--------|
 | agentlens | ✅ Live |
-| ai-reference-architecture | ✅ Live |
-| ai-reference-implementation | ✅ Live |
+| ai-reference-architecture | Architecture baseline |
+| ai-reference-implementation | Local reference MVP |
 | js-reference-architecture | ✅ Live |
-| ai-sdlc | ✅ Live |
+| ai-sdlc-reference | ✅ Live |
 
 ---
 
@@ -155,4 +167,4 @@ This platform does not cover:
 
 All repos are open for issues and discussions. If you find a pattern missing, a diagram unclear, or a pitfall not documented — open an issue in the relevant repo.
 
-For the SDLC repo, start with [README](https://github.com/jk1224-23/ai-sdlc) or explore the [13 phases](https://github.com/jk1224-23/ai-sdlc/tree/main/phases).
+For the SDLC repo, start with [README](https://github.com/jk1224-23/ai-sdlc-reference) or explore the [13 phases](https://github.com/jk1224-23/ai-sdlc-reference/tree/main/phases).
