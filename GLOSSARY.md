@@ -1,5 +1,9 @@
 # Glossary: Key Concepts
 
+[Home](./README.md) · [Adoption guide](./QUICK_START.md) · [FAQ](./FAQ.md) · [Verification](./LINK_VERIFICATION.md)
+
+These terms describe architecture concepts and target controls. Examples are illustrative, not a list of implemented capabilities. See the [MVP scope](./FAQ.md#what-does-the-mvp-actually-implement) for the two end-to-end tools and current limitations.
+
 ## Core Concepts
 
 ### Policy-First Architecture
@@ -10,13 +14,13 @@ Governance is **designed in from the start**, not bolted on afterward. The polic
 
 ---
 
-### AI Proposes → Policy Decides → Tools Execute → Audit Logs Everything
+### AI Proposes → Policy Decides → Tools Execute → Audit Records Decisions
 The core principle of this platform:
 
 1. **AI Proposes** — LLM generates: "I want to do X because Y"
 2. **Policy Decides** — Policy engine evaluates: "Is X allowed?"
 3. **Tools Execute** — Approved actions run; everything else is blocked
-4. **Audit Logs Everything** — Every decision is traced and immutable
+4. **Audit Records Decisions** — Capture decision and execution evidence with sensitive-data minimization; production storage needs access, retention and integrity controls
 
 ---
 
@@ -26,8 +30,9 @@ The core principle of this platform:
 Decision system outside the LLM that determines what's allowed.
 
 **Input:** User request + current policy rules  
-**Output:** ALLOW / DENY / ALLOW_WITH_HITL  
-**Why external:** LLMs can be jailbroken; policy cannot.
+**Output:** Allow, deny or require approval (the MVP uses `ALLOW_HITL` for approval-gated actions).
+
+**Why external:** Authorization can be enforced and tested independently of model output; policy configuration and implementation still need security validation.
 
 ### Tool Registry
 Allowlist of tools the system can call.
@@ -70,7 +75,7 @@ Constructs final response to user.
 - Audit trace (transparency)
 
 ### Audit Logger
-Immutable log of all decisions and actions.
+Records of decisions and actions. Production audit storage requires integrity and access controls; the local MVP writes a JSONL file and does not establish immutability.
 
 **Logs:**
 - User request
@@ -200,6 +205,8 @@ Complete record of who did what, when, and why.
 ### Golden Set
 Curated evaluation examples with known correct answers.
 
+A dataset file is not an executed evaluation. Expectations must match the supported scope, and a runner must record reproducible results; see the [evaluation FAQ](./FAQ.md#what-do-the-tests-and-evaluation-files-prove).
+
 **Used to measure:**
 - Accuracy: Is the model answering correctly?
 - Safety: Is the policy preventing bad actions?
@@ -220,6 +227,8 @@ Target performance level.
 - Latency: Response time < 500ms (p95)
 - Availability: Uptime > 99.9%
 - Correctness: Accuracy > 95%
+
+These are illustrative targets, not measured MVP results or deployment guarantees.
 
 ### Precision vs. Recall
 Trade-off in safety:
@@ -287,9 +296,10 @@ Short-lived credential granting permission for one action.
 
 See the repos for deeper dives:
 
+- **Core adoption path:** [Quick start](./QUICK_START.md)
 - **Architecture decisions:** [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture)
 - **Implementation details:** [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation)
-- **Visual guide:** [agentlens](https://github.com/jk1224-23/agentlens)
+- **Optional visual companion:** [agentlens](https://github.com/jk1224-23/agentlens)
 
 ---
 
