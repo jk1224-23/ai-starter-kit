@@ -27,7 +27,7 @@ The implementation demonstrates a local control plane with a deterministic class
 
 The registry and configuration contain additional descriptors and templates; these do not establish additional executable capabilities. KB-only responses are placeholders, and the sample has no live model or production retrieval service. See the [MVP boundaries and approval instructions](./FAQ.md#what-does-the-mvp-actually-implement).
 
-Use synthetic data only. The starter kit is an adoption guide; the runtime is a local demonstration. Production identity, permission-aware retrieval, durable action-bound approvals, audit protection and release evidence require further implementation and validation against the [architecture acceptance criteria](https://github.com/jk1224-23/ai-reference-architecture/blob/main/README.md#reference-baseline-and-verification).
+Use synthetic data only. The starter kit is an adoption guide; the runtime is a local demonstration. The executable regression suite provides synthetic MVP evidence; production identity, permission-aware retrieval, durable action-bound approvals, audit protection and production release evidence require further implementation and validation against the [architecture acceptance criteria](https://github.com/jk1224-23/ai-reference-architecture/blob/main/README.md#reference-baseline-and-verification).
 
 ## Find the next document
 

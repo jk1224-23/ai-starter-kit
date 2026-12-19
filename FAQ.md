@@ -21,7 +21,7 @@ The [local runtime](https://github.com/jk1224-23/ai-reference-implementation/blo
 | `CLAIM_STATUS` | `claims.read.v1` | Read synthetic claim data after policy and demo subject checks. |
 | `APPEAL_INITIATION` | `case.create.v1` | Create a synthetic appeal case after recorded approval; coalesce duplicate requests in memory. |
 
-It also demonstrates denial paths, tool-call budgets, kill switches and JSONL audit output. The intent classifier is deterministic; no live LLM is called. KB-only responses are placeholders rather than a working RAG pipeline.
+It also demonstrates denial paths, tool-call budgets, kill switches on normal executor paths and JSONL audit output. The appeal's direct post-execution claim read bypasses the executor's per-tool breaker and policy/budget checks; it verifies claim readability, not case persistence. The intent classifier is deterministic; no live LLM is called. KB-only responses are placeholders rather than a working RAG pipeline.
 
 Additional entries in the registry and skill/config files are descriptors or templates, not proof of implemented handlers. Member updates, provider lookup, incident/change workflows and spoken-number extraction are outside the runnable MVP. The skill name `skill.claim_update.v1` routes the appeal example; it does not provide a member-data update capability.
 
@@ -31,7 +31,7 @@ Clone **ai-reference-implementation** and run commands from its `reference-imple
 
 ## What do I need to install?
 
-Git and Python with `pip` and `venv`; the implementation CI targets Python 3.11. Install the implementation's `requirements.txt` in an isolated environment, then run the tool validator and pytest suite before starting Uvicorn. See the [exact commands](./QUICK_START.md#3-run-the-local-mvp).
+Git and Python with `pip` and `venv`; the implementation CI targets Python 3.11. Install the implementation's `requirements.txt` in an isolated environment, then run the tool validator, full pytest suite and evidence check before starting Uvicorn. See the [exact commands](./QUICK_START.md#3-run-the-local-mvp).
 
 No model API key, cloud account or production data source is required. Dependency versions are currently unpinned; the [verification record](./LINK_VERIFICATION.md) identifies the environment actually exercised. Learning and adoption effort depends on your scope; no fixed delivery estimate is implied.
 
@@ -41,7 +41,7 @@ Submit `File an appeal for denied claim 12345.` using the chat channel and the d
 
 For API clients, use the issued ID to record `decision=APPROVED` at `POST /runtime/approval`, then include that ID as `approvalId` when resubmitting the original `POST /chat` request with the same identity/session fields. An unrecorded ID or a pending/rejected record does not authorize execution.
 
-These endpoints are a local simulation. Identity/role values come from the request, and approval/runtime controls are not production-authenticated administration endpoints. Production requires trusted identity, principal/action/argument binding, expiry, replay controls and execution-time authorization checks. An approved record alone does not establish those guarantees.
+These endpoints are a local simulation. Identity/role values come from the request, and approval/runtime controls are not production-authenticated administration endpoints. Production requires trusted identity, principal/action/argument binding, expiry, replay controls and execution-time authorization checks. An approved record alone does not establish those guarantees; the demo endpoint can record approval for an ID that was never pending.
 
 ## Does the demo support voice and RAG?
 
@@ -57,11 +57,11 @@ Policy outside the model and tool allowlists are useful controls; they do not gu
 
 ## What do the tests and evaluation files prove?
 
-`python scripts/validate_tools.py` checks registry contracts and allowlist consistency. `python -m pytest -q` runs the current regression tests. Keep the commit, dependency versions and actual results with your review evidence.
+`python scripts/validate_tools.py` checks registry contracts and allowlist consistency. The [full evaluation commands](./QUICK_START.md#3-run-the-local-mvp) run the regression suite and verify its JSON/JUnit evidence. Keep the commit, dependency versions and actual results with your review evidence.
 
-At the [reviewed implementation baseline](./LINK_VERIFICATION.md#reviewed-baselines), pytest does **not** load `eval/golden_set.json` or `eval/red_team.json`. Those files include expectations beyond implemented behavior, including member updates and spoken-number extraction. Their presence is not evidence of a completed dataset evaluation or release gate.
+The December 12 implementation evaluation PR makes `eval/golden_set.json` and `eval/red_team.json` executable. Its verified CI run recorded **63 passing tests**: 29 existing regressions, 10 dataset-contract checks and 24 dataset scenarios (9 golden, 15 red-team). The earlier 29-test run remains a historical local-runtime baseline; see [verification](./LINK_VERIFICATION.md#integrated-evaluation-evidence).
 
-Before using them as acceptance tests, reconcile each expectation with the classifier, executor and supported MVP behavior; retain negative cases and track future production evaluations separately. This starter-kit documentation change does not add tools or change the evaluation harness.
+The scenarios exercise the synthetic API, tool dispatch, approval state, denials, kill switches, fallback and correlated audit events. Unsupported member updates and spoken-number extraction remain negative cases; future evaluations are tracked separately in the [production evaluation backlog](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/eval/future_production.md). The suite is not evidence of model/RAG quality, authenticated approvals or complete production controls.
 
 Use the architecture's [evaluation guidance](https://github.com/jk1224-23/ai-reference-architecture/blob/main/05-evaluation-observability/evaluation-and-observability.md) to define additional evidence and release/rollback gates. Passing local tests establishes only the behavior those tests exercise.
 

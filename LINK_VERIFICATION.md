@@ -2,7 +2,7 @@
 
 [Home](./README.md) · [Adoption guide](./QUICK_START.md) · [FAQ](./FAQ.md) · [Glossary](./GLOSSARY.md)
 
-Review date: **2026-12-12**. This record describes a bounded documentation and local-runtime review. It is not a production readiness claim or authorization to publish changes.
+Original review date: **2026-12-12**. Integrated evidence review: **2026-12-19**. This record distinguishes the historical documentation/local-runtime review from the subsequent implementation PR's verified CI evidence. It is not a production readiness claim or authorization to publish changes.
 
 ## Reviewed baselines
 
@@ -17,7 +17,7 @@ Review date: **2026-12-12**. This record describes a bounded documentation and l
 
 The documentation patch is based on the starter-kit commit above. Cross-repository `main` links remain useful entry points; the SHAs record the versions inspected and must be refreshed on a later review.
 
-## Link review
+## Historical link review (December 12)
 
 Scope: all tracked Markdown files in this starter kit, including the README, quickstart, FAQ, glossary, profile template, contributing guidance, code of conduct and this record. The review checks relative paths and heading fragments, GitHub repository/file/directory targets and external HTTP reachability. Local server addresses and clone commands are checked as runtime commands rather than public links.
 
@@ -27,7 +27,7 @@ Results: **8 Markdown files reviewed, 7 edited; 89 documentation link occurrence
 
 A successful HTTP response establishes reachability at review time, not correctness of every statement on the linked page. File/fragment checks use the reviewed repository trees and Markdown headings. This review does not recursively certify companion repositories or execute their optional applications.
 
-## Executed command checks
+## Historical local command checks (December 12)
 
 Commands were run from `ai-reference-implementation/reference-implementation` in a fresh virtual environment on Linux with **Python 3.12.16**. The implementation's existing CI targets **Python 3.11**; that interpreter and Windows PowerShell were not executed in this review.
 
@@ -46,12 +46,26 @@ Commands were run from `ai-reference-implementation/reference-implementation` in
 
 Key resolved packages: FastAPI 0.168.0, Uvicorn 0.56.0, pytest 9.2.0, httpx 0.29.0, PyYAML 6.0.4 and jsonschema 4.26.0. Package versions and generated IDs may differ on a later install; preserve the environment and logs when reproducing results.
 
-The current pytest suite does not consume the golden-set or red-team JSON files. No dataset evaluation, production retrieval test, production IAM test, browser click-through or new GitHub Actions run is claimed. HTTP checks exercised the same approval API used by the UI; UI event wiring was inspected in source.
+At the original implementation baseline `c8159918199acb163627c12e579f819dcef770cb`, pytest did not consume the golden-set or red-team JSON files. That historical review did not execute dataset evaluation, production retrieval or IAM tests, browser click-through or GitHub Actions. HTTP checks exercised the same approval API used by the UI; UI event wiring was inspected in source.
+
+## Integrated evaluation evidence
+
+| Evidence | Verified result |
+|---|---|
+| [Implementation PR #1](https://github.com/jk1224-23/ai-reference-implementation/pull/1) | Head `025463cf9a72ebac793fa6ec225a075dab5ec957`; two executable tools unchanged. |
+| [CI run 49023236149](https://github.com/jk1224-23/ai-reference-implementation/actions/runs/49023236149) | December 12, 2026; both docs and implementation-tests jobs succeeded on the tested PR merge commit `b4be97cd624f7432937e10de943df024236a1882`. |
+| Python and pytest | Python 3.11.18; 63 passed, zero failures/errors/skips: 29 existing tests + 10 dataset-contract tests + 24 executable scenarios (9 golden, 15 red-team). |
+| Evaluation JSON | Complete coverage; gate passed; 27 correlated API steps with audit checks; all 37 source-file hashes match the reviewed PR head. |
+| [Original CI artifact](https://github.com/jk1224-23/ai-reference-implementation/actions/runs/49023236149/artifacts/16637716224) | ZIP SHA-256 `3c5484e0a32b4e709dddc4bb3ae1eeccfd02bab19bb1f78c3e27c02a08dfb7d4`; downloaded and verified December 19. Contains JSON, JUnit, Python and resolved dependencies; GitHub retention expires January 11, 2027. |
+
+The 29- and 63-test results are not competing claims: they refer to different source revisions and execution environments. The original artifact is evidence for the December 12 PR merge tree, not later edits. Before merging this starter-kit update, require the implementation's post-correction full CI run to pass, verify the new JSON/JUnit evidence and record its actual commit, run and outcome separately. Retain the earlier archive; do not overwrite its provenance. The 89-link/16-URL figures above describe the historical documentation patch, not this later correction.
+
+The dataset gate proves deterministic synthetic control-plane scenarios only. Source inspection and synthetic in-process API probes on December 19 also confirmed that the demo approval endpoint allows approval without a previously issued pending ID, and the appeal's direct claim read-back bypasses the executor's per-tool circuit breaker. These are unresolved runtime limitations, not acceptance evidence. Production IAM/revocation, authenticated action-bound approvals, retrieval and cache/memory isolation, model and speech quality, durable idempotency, audit integrity, load/SLOs and rollback evidence remain open. See the [implementation evaluation instructions](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/eval/README.md) and [future production evaluations](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/eval/future_production.md).
 
 ## Repeat the review after changes
 
 1. Record each repository's current commit with `git rev-parse HEAD`; inspect the core reading order and implementation scope again.
 2. Enumerate links in every tracked Markdown file. Check relative targets and heading fragments locally, then verify GitHub paths at the recorded commits and external HTTP reachability. Treat redirects, authentication failures and fragments separately from a simple HTTP success.
-3. Follow the [adoption guide](./QUICK_START.md#3-run-the-local-mvp) from a clean environment. Record Python/package versions, validator and pytest output, health/API results, denial cases and approval behavior. Rerun with the CI interpreter when that is required for release evidence.
+3. Follow the [adoption guide](./QUICK_START.md#3-run-the-local-mvp) from a clean environment. Record Python/package versions, validator, full pytest and JSON/JUnit evidence-check output, health/API results, denial cases and approval behavior. Rerun with the CI interpreter when that is required for release evidence.
 4. Run `git diff --check` on documentation changes and inspect the patch. Keep execution failures or untested steps visible in the review record.
 5. Submit the reviewed change through the repository's contribution process. Verification results do not grant permission to push or merge.
