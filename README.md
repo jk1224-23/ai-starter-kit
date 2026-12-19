@@ -1,170 +1,62 @@
 # Enterprise AI Architecture Starter Kit
 
-> Policy-first AI systems for regulated domains — design, implementation, and governance in one platform.
+[Adoption guide](./QUICK_START.md) · [FAQ](./FAQ.md) · [Glossary](./GLOSSARY.md) · [Verification](./LINK_VERIFICATION.md) · [Contributing](./CONTRIBUTING.md)
 
----
+An entry point for adopting policy-first AI architecture and a local reference implementation. Use it to choose a use case, understand the controls, and inspect executable evidence.
 
-## The Problem This Solves
+> **AI proposes → Policy decides → Tools execute → Audit records decisions.**
 
-Most AI systems fail in production not because the model is wrong, but because:
-- Safety is in prompts (easy to bypass)
-- Tools have unrestricted access
-- Audit trails are incomplete
-- Humans aren't in the loop when they should be
-- Nobody defined what "in control" means
+## Core adoption path
 
-This platform provides reference guidance for building AI systems where **architecture enforces governance** — not prompts.
-
----
-
-## Core Stance
-
-> **AI proposes → Policy decides → Tools execute → Audit logs everything.**
-
-The LLM is not trusted to make decisions about what it can do. A policy engine does that — outside the LLM, in enforced configuration.
-
----
-
-## The Platform
-
-### Core adoption path
-
-| Step | Repository | Outcome |
+| Step | Start here | Outcome |
 |---|---|---|
-| 1. Orient | This starter kit | Select the use case, scope and adoption path. |
-| 2. Design | [AI Reference Architecture](https://github.com/jk1224-23/ai-reference-architecture) | Understand architecture decisions, controls and production acceptance criteria. |
-| 3. Implement | [AI Reference Implementation](https://github.com/jk1224-23/ai-reference-implementation) | Run the minimal policy-first control plane and validate behavior. |
+| 1. Orient | [Adoption guide](./QUICK_START.md) | Define the use case, actors, data scope and allowed actions. |
+| 2. Design | [AI Reference Architecture](https://github.com/jk1224-23/ai-reference-architecture) | Review decisions, controls and production acceptance criteria. |
+| 3. Implement | [AI Reference Implementation: local quickstart](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/README.md) | Run the synthetic-data MVP, validate its behavior and inspect the audit output. |
 
-Start with the architecture, then run the implementation using its [local quickstart](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/README.md). Keep the demo limited to synthetic data. Before extending it, define identity boundaries, data permissions, tool contracts, approval requirements, evaluation gates and rollback criteria. The starter kit is an adoption guide, not a standalone runtime or production-ready framework.
+Follow this order for every role. Architects can spend more time on design; engineers can move from the architecture baseline to the runnable sample. Optional companions below support this path.
 
-### Repository catalog
+## What runs today
 
-The following repositories provide core and optional supporting resources:
+The implementation demonstrates a local control plane with a deterministic classifier and two end-to-end tool capabilities:
 
-### 1. [agentlens](https://github.com/jk1224-23/agentlens) — Understand the patterns
-Optional visual companion. Animated visual guide to 10 agent patterns and 19 core concepts. Built in D3.js — no framework, no build step, single HTML file.
+| Capability | Implemented tool | Demonstrated behavior |
+|---|---|---|
+| Synthetic claim status | `claims.read.v1` | Read-only lookup after demo subject and policy checks. |
+| Synthetic appeal initiation | `case.create.v1` | Case creation after a recorded demo approval; in-memory idempotency. |
 
-Best for: Understanding agent orchestration visually before reading the code.
+The registry and configuration contain additional descriptors and templates; these do not establish additional executable capabilities. KB-only responses are placeholders, and the sample has no live model or production retrieval service. See the [MVP boundaries and approval instructions](./FAQ.md#what-does-the-mvp-actually-implement).
 
----
+Use synthetic data only. The starter kit is an adoption guide; the runtime is a local demonstration. The executable regression suite provides synthetic MVP evidence; production identity, permission-aware retrieval, durable action-bound approvals, audit protection and production release evidence require further implementation and validation against the [architecture acceptance criteria](https://github.com/jk1224-23/ai-reference-architecture/blob/main/README.md#reference-baseline-and-verification).
 
-### 2. [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture) — The design decisions
-Policy-first reference architecture for a healthcare AI assistant (voice + chat). Covers governance, agent patterns, data strategy, security, compliance, and operations.
+## Find the next document
 
-Best for: Architects designing governed AI systems. Understanding the *why* behind every decision.
+| Need | Document |
+|---|---|
+| Run and verify the MVP | [Adoption guide](./QUICK_START.md) |
+| Understand scope, prerequisites and approvals | [FAQ](./FAQ.md) |
+| Understand the vocabulary | [Glossary](./GLOSSARY.md) |
+| Review architecture rationale | [Architecture decisions](https://github.com/jk1224-23/ai-reference-architecture/blob/main/00-overview/architecture-decisions.md) |
+| Assess threats and controls | [Threat model](https://github.com/jk1224-23/ai-reference-architecture/blob/main/02-governance/ai-threat-model.md) |
+| Distinguish knowledge from transactional truth | [RAG versus systems of record](https://github.com/jk1224-23/ai-reference-architecture/blob/main/03-data-strategy/rag-vs-systems-of-record.md) |
+| Define evaluation and release gates | [Evaluation and observability](https://github.com/jk1224-23/ai-reference-architecture/blob/main/05-evaluation-observability/evaluation-and-observability.md) |
+| Define a tool contract | [Architecture tool contract standard](https://github.com/jk1224-23/ai-reference-architecture/blob/main/reference-implementation/standards/tool-contract-standard.md) |
+| Check this documentation's evidence | [Link and command verification](./LINK_VERIFICATION.md) |
 
-**Key sections:**
-- Bounded autonomy and HITL gates
-- Policy enforcement outside the LLM
-- RAG vs. Systems of Record
-- Threat model and PHI controls
-- Evaluation strategy and SLOs
-- Pitfalls and lessons learned
+The architecture repository's `reference-implementation/` folder contains standards and schemas. Run code from the separate **ai-reference-implementation** repository.
 
----
+## Optional companions
 
-### 3. [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) — The running code
-Config-driven reference implementation. Selected architecture decisions are demonstrated in runnable YAML and Python; production controls require further implementation and validation. Policy is external, versioned, and validated.
+These repositories are supporting resources, not prerequisites or extra steps in the core path.
 
-Best for: Engineers building governed AI systems. Understanding how config becomes control.
+| Repository | Use when |
+|---|---|
+| [AgentLens](https://github.com/jk1224-23/agentlens) | A visual explanation of agent concepts would help. |
+| [JavaScript Reference Architecture](https://github.com/jk1224-23/js-reference-architecture) | You need JS/TS backend integration patterns. |
+| [AI SDLC Reference](https://github.com/jk1224-23/ai-sdlc-reference) | You are defining AI participation, human gates and evidence across delivery. |
 
-**Key sections:**
-- skill_registry.yaml — what skills exist and their constraints
-- tool_allowlist.yaml — which tools are allowed per intent
-- Worked example: from YAML config to tool execution
-- Implementation pitfalls and lessons
-- Operational SLOs
+## Scope and contributions
 
----
+The core references cover architecture decisions, governance, local enforcement examples and evaluation guidance. Model training, fine-tuning and complete production deployments are outside this starter kit's scope. Passing the demo tests does not establish production readiness or compliance certification.
 
-### 4. [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) — The backend reference
-Production JS/TS reference architecture covering AI integration, session management, security, observability, and scaling patterns. 53 documents from startup to enterprise.
-
-Best for: Backend engineers integrating AI into existing JS/TS systems.
-
----
-
-### 5. [ai-sdlc-reference](https://github.com/jk1224-23/ai-sdlc-reference) — The development process
-13-phase framework for integrating AI agents into software delivery. Documents where AI proposes, where humans decide, and how to measure every phase. From requirements through production observability.
-
-Best for: Engineering teams, architects, and PMs standardizing how AI participates in their SDLC.
-
-**Key sections:**
-- All 13 phases documented with patterns, anti-patterns, checklists
-- Human gates and decision points — where AI stops
-- Adoption roadmap — pilot to enterprise scale
-- Worked examples — features end-to-end through all phases
-- Templates — specs, ADRs, eval harnesses
-
----
-
-## Recommended Learning Paths
-
-### "I want to understand agent patterns first"
-1. [agentlens](https://github.com/jk1224-23/agentlens) — visual overview
-2. [ai-reference-architecture/04-agent-patterns/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/04-agent-patterns) — deep dive
-
-### "I'm an architect designing a governed AI system"
-1. [ai-reference-architecture README](https://github.com/jk1224-23/ai-reference-architecture) — start here
-2. [architecture decisions](https://github.com/jk1224-23/ai-reference-architecture/blob/main/00-overview/architecture-decisions.md) — the why
-3. [threat model](https://github.com/jk1224-23/ai-reference-architecture/blob/main/02-governance/ai-threat-model.md) — security posture
-
-### "I'm an engineer and I want to run something"
-1. [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation) — clone and run
-2. [config/skill_registry.yaml](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/config/skill_registry.yaml) — start with config
-3. [worked example](https://github.com/jk1224-23/ai-reference-implementation/blob/main/reference-implementation/docs/worked-example-config-to-execution.md) — trace a request
-
-### "I'm building a JS/TS backend that integrates with AI"
-1. [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) — backend patterns
-2. [tool contracts](https://github.com/jk1224-23/ai-reference-implementation/tree/main/reference-implementation/standards) — schema and validation
-
----
-
-## What This Platform Covers
-
-| Topic | Where |
-|-------|-------|
-| Agent patterns (visual) | agentlens |
-| Bounded autonomy | [ai-reference-architecture/04-agent-patterns/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/04-agent-patterns) |
-| HITL gates by risk tier | [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture/blob/main/04-agent-patterns/human-in-the-loop.md) |
-| Policy enforcement | [ai-reference-architecture/02-governance/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/02-governance) |
-| RAG vs. Systems of Record | [ai-reference-architecture/03-data-strategy/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/03-data-strategy) |
-| Threat model | [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture/blob/main/02-governance/ai-threat-model.md) |
-| PHI/PII controls | [ai-reference-architecture/06-security-compliance/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/06-security-compliance) |
-| Prompt injection defense | [ai-reference-architecture/04-security/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/04-security) |
-| Evaluation strategy | [ai-reference-architecture/05-evaluation-observability/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/05-evaluation-observability) |
-| Config-driven policy | [ai-reference-implementation/config/](https://github.com/jk1224-23/ai-reference-implementation/tree/main/reference-implementation/config) |
-| Tool contracts | [ai-reference-implementation/standards/](https://github.com/jk1224-23/ai-reference-implementation/tree/main/reference-implementation/standards) |
-| Operational SLOs | [ai-reference-implementation/docs/](https://github.com/jk1224-23/ai-reference-implementation/tree/main/reference-implementation/docs) |
-| Pitfalls & lessons | [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture/blob/main/00-overview/pitfalls-and-lessons-learned.md) + [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation/blob/main/00-overview/pitfalls-implementation.md) |
-| JS/TS backend patterns | [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture) |
-
----
-
-## What's NOT Here
-
-This platform does not cover:
-- Fine-tuning or model training
-- Prompt engineering techniques
-- Vendor-specific implementation (everything is vendor-neutral)
-- Full production deployments (patterns only, not production code)
-
----
-
-## Status
-
-| Repo | Status |
-|------|--------|
-| agentlens | ✅ Live |
-| ai-reference-architecture | Architecture baseline |
-| ai-reference-implementation | Local reference MVP |
-| js-reference-architecture | ✅ Live |
-| ai-sdlc-reference | ✅ Live |
-
----
-
-## Contributing
-
-All repos are open for issues and discussions. If you find a pattern missing, a diagram unclear, or a pitfall not documented — open an issue in the relevant repo.
-
-For the SDLC repo, start with [README](https://github.com/jk1224-23/ai-sdlc-reference) or explore the [13 phases](https://github.com/jk1224-23/ai-sdlc-reference/tree/main/phases).
+For corrections and proposals, see [Contributing](./CONTRIBUTING.md). This repository is [MIT licensed](./LICENSE); review each companion repository's license separately.

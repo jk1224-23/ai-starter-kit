@@ -1,5 +1,7 @@
 # Contributing
 
+[Home](./README.md) · [Adoption guide](./QUICK_START.md) · [FAQ](./FAQ.md) · [Verification](./LINK_VERIFICATION.md)
+
 This platform is open for feedback and contributions. Here's how to help:
 
 ## Issues & Feedback
@@ -8,13 +10,13 @@ Found a broken link, confusing explanation, or missing pattern?
 
 - **Open an issue** in the relevant repo describing the problem
 - **Be specific:** Link to the page, quote the confusing text, explain what's unclear
-- **All four repos accept issues:** agentlens, ai-reference-architecture, ai-reference-implementation, js-reference-architecture
+- **Choose the owning repository:** adoption/navigation feedback belongs here; architecture decisions belong in [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture); executable behavior belongs in [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation). Optional companion issues belong in that companion's repository.
 
 ## Discussions
 
 Have a question or want to debate an architecture decision?
 
-- **Open a Discussion** in the relevant repo
+- **Open a Discussion** if enabled in the relevant repo; otherwise open an issue
 - Best for: "Should we do X instead of Y?" or "Does this apply to healthcare?"
 - We'll answer in context
 
@@ -42,6 +44,9 @@ Before opening a PR, please open an issue first so we can discuss the direction.
 - Keep commits clean and focused
 - Reference the issue in your commit message
 - Update relevant documentation
+- Preserve the core path: starter kit → architecture → implementation; label companions optional
+- Verify links, fragments and documented commands; record results and limitations in [LINK_VERIFICATION.md](./LINK_VERIFICATION.md)
+- Separate target controls and illustrative templates from behavior verified in the runnable MVP
 - No vendor-specific code
 
 ## Code of Conduct
