@@ -1,0 +1,26 @@
+name: AI Security Research Review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 2,5'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check research sources
+        run: python ai-security/review_research.py
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-security-review
+          path: |
+            ai-security/research_review.json
+            ai-security/research_state.json
+          if-no-files-found: warn
