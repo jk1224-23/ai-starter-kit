@@ -43,15 +43,12 @@ def fetch_page(url):
 
 
 def main():
-    config = json.loads((ROOT / "research_sources.json").read_text())
-    state_path = ROOT / "research_state.json"
-    state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    now = datetime.now(timezone.utc).isoformat()
-    events, updated = review_sources(config, state, fetch_page, now)
-    state_path.write_text(json.dumps(updated, indent=2, sort_keys=True) + "\n")
-    (ROOT / "research_review.json").write_text(json.dumps(events, indent=2) + "\n")
-    print(json.dumps(events, indent=2))
+    from collect import collect
+    result = collect(ROOT, fetch_page)
+    print(len(result['events']), 'items,', len(result['errors']), 'source errors')
+    if result['errors']:
+        raise SystemExit(1)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

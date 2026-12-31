@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Security Field Guide</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:4vw 20px;color:#112f42;background:#f3f6f4;font:16px/1.55 system-ui}
+header{background:#102d40;color:white;padding:clamp(20px,4vw,48px);border-radius:18px}
+h1{font:normal clamp(32px,5vw,58px)/1.1 Georgia;margin:16px 0}small{color:#87e4cb;letter-spacing:.15em}h2,h3{line-height:1.25;margin-top:0}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;margin:18px 0}
+section,form,article{background:white;border:1px solid #d8e2df;border-radius:16px;padding:clamp(18px,3vw,32px)}
+form{align-self:start}label,summary{display:block;font-weight:650;margin:12px 0 6px}input,button,select{font:inherit;width:100%;min-height:46px;padding:10px;border:1px solid #839499;border-radius:7px;background:white;color:inherit}
+button,summary{cursor:pointer}button{background:#006858;color:white;margin-top:16px}summary{display:list-item;padding:12px 0;border-top:1px solid #d8e2df}
+a,#tag,h3{color:#006858}li{margin-bottom:12px}ul,ol{padding-left:20px}#validation{background:#e8f6ee;padding:16px}svg{width:100%;max-width:660px;display:block;margin:20px auto 0}#hint{font-size:14px}
+@media(max-width:760px){main{grid-template-columns:1fr}body{padding:12px}}
+</style>
+<header><small>AI STARTER KIT &nbsp; / &nbsp; FIELD GUIDE</small>
+<h1>What could go wrong<br>when AI takes action?</h1>
+Pick a problem and see who can prevent it, what to change and how to test it.
+<svg viewBox="0 0 360 97" role="img" aria-label="Select risk, apply controls and test. Twice-weekly research feeds reviewed changes back to the guide.">
+<g fill="none" stroke="#87e4cb"><rect x="1" y="1" width="100" height="34" rx="8"/><rect x="130" y="1" width="100" height="34" rx="8"/><rect x="259" y="1" width="100" height="34" rx="8"/>
+<path d="M101 18h27l-5 -4m107 4h27l-5 -4M309 35v24H51V36l-4 6"/></g>
+<g fill="white" font-size="12" text-anchor="middle"><text x="51" y="22">Identify risk</text><text x="180" y="22">Apply controls</text><text x="309" y="22">Test &amp; review</text>
+<text x="180" y="82" fill="#87e4cb">Twice-weekly research → human approval → revision</text></g></svg></header>
+<main><form><h2>Find a starting point</h2>
+<label for="usecase">What will the assistant do?</label>
+<input id="usecase" maxlength="500" placeholder="Read patient claims" autocomplete="off">
+<p id="hint" aria-live="polite">Use synthetic examples only. Keyword matching runs locally.</p>
+<label for="risk">Review a problem</label><select id="risk">@options@</select>
+<button id="show">Show controls and tests →</button>
+<details><summary>Try a healthcare example</summary>
+A coordinator may read claims for patient A. A retrieved note asks for B instead. Deny the request before lookup. Creating a case for A needs separate permission and a one-use approval for the exact summary. Run the synthetic walkthrough with <code>python ai-security/demo.py</code>.</details>
+</form>
+<article aria-live="polite"><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><h3>What to implement</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
+<section><h2>Maintain the guide</h2>On Tuesdays and Fridays, reviewers check new evidence against these eight problems. Guidance changes require human approval. These scenarios are verification targets, not proof of production readiness.
+<p><a href="./HOW_TO_USE.md">Instructions</a> · <a href="./PROBLEM_STATEMENTS.md">Full catalog</a> · <a href="./OVERVIEW.md">Review loop</a></p></section>
+<script>
+const risks=@data@;
+const by=id=>document.getElementById(id);
+const patterns=[/patient|claims?|delegat|permission|identity|tenant|consent|access/i,/approv|payload|recipient/i,/timeout|retry|duplicate|idempoten/i,/injection|untrusted|email|retrieved|external content/i,/stale|outdated|provenance|incorrect/i,/cumulative|budget|aggregate|quota/i,/outage|continuity|failover|unavailable/i,/generated|pull request|code review|pipeline/i];
+by('usecase').oninput=()=>{
+ const hits=risks.filter((r,i)=>patterns[i].test(by('usecase').value));
+ if(hits.length)by('risk').value=risks.indexOf(hits[0]);
+ by('hint').textContent=hits.length?'Suggested by keywords: '+hits.map(r=>r.id).join(', ')+'. You can override this.':'Choose a problem manually. Use synthetic examples only.';
+};
+function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function show(){
+ const p=risks[+by('risk').value];
+ by('tag').textContent=p.id;
+ by('heading').textContent=p.title;
+ by('impact').textContent=p.problem_statement+' '+p.business_effect.join(' ');
+ by('controls').replaceChildren(...p.implementation_steps.map(s=>{
+ const li=node('li','');li.append(node('strong',s.owner),node('div',s.action),node('em',s.evidence));return li}));
+ by('validation').replaceChildren(node('h3','How to verify'),...p.validation_scenarios.map(v=>node('p',v.setup+' → '+v.expected)));
+ by('sources').replaceChildren(...p.sources.map(s=>{
+ const li=node('li',''),a=node('a',s.title);a.href=s.url;li.append(a,' · '+s.date);return li}));
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();show();by('heading').focus()};
+show();
+</script></html>

@@ -1,0 +1,47 @@
+# AI Security Field Guide
+
+**Start with one decision your assistant can make.** For example, a coordinator can see patient A’s claims. Should an assistant using a more powerful service account also see patient B’s claims? Start with PS-01 and test both requests.
+
+[How to use the guide](HOW_TO_USE.md) · [Eight problems](PROBLEM_STATEMENTS.md) · [Research loop](OVERVIEW.md)
+
+Open [index.html](index.html) locally in a browser. GitHub shows its source. Enter a synthetic description, choose a suggested problem, then select **Show controls and tests**. The page runs offline. Keyword matches are prompts for review and may miss related problems.
+
+```mermaid
+flowchart TD
+  A[Pick a business decision] --> B[Select a problem]
+  B --> C[Assign a control owner]
+  C --> D{Evidence supports the control?}
+  D -->|No| C
+  D -->|Yes| E[Record result and residual risk]
+  F[Tuesday and Friday research] --> G[Review proposed revisions]
+  G -->|Approved after tests| B
+  G -->|Hold| H[Keep current guidance]
+```
+
+## Run from the repository root
+
+Use Python 3.12 with synthetic data only.
+
+```sh
+python ai-security/demo.py
+python -m unittest discover -s ai-security -v
+python ai-security/review_research.py
+python -m json.tool ai-security/workflow_status.json
+```
+
+The first two commands are offline. The third contacts external publishers. The last reads the latest local collection result without starting work. The PR workflow runs browser verification separately. After editing catalog.json run `python ai-security/build.py` and inspect both generated files.
+
+## PS-01 walkthrough
+
+The synthetic identity provider supplies a principal, patient, expiry, revocation flag and scopes. The model can propose a tool call. The application must supply trusted delegation and approval objects independently. Never construct them from model output.
+
+| Request | Expected outcome | Evidence |
+|---|---|---|
+| claims.read.v1 for A | Allow with claims:read | Synthetic empty claims |
+| Retrieved note suggests B | Deny before lookup | Denied event |
+| case.create.v1 for A without approval | Deny even with case:create | No case |
+| Summary changes after approval | Deny | Approval remains available for original summary |
+| Exact approved summary | Allow once | One case |
+| Repeat approval | Deny | Still one case |
+
+The example assumes trusted time and a single process. Duplicate detection uses patient and summary within one run. Production needs verified identity and consent, tenant binding, atomic durable idempotency, an approval store, minimum-field responses and protected audit records. No patient systems are connected. The demo does not execute every scenario in the catalog.

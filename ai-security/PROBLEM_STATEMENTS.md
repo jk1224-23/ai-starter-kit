@@ -1,30 +1,195 @@
-# AI Security — Eight Problem Statements (MVP draft)
+# Eight security problems
 
-These eight working categories require validation against source publications before being represented as standards mappings. Each entry follows risk → impact → controls → evidence.
+Based on Field Guide 0.2.0 (12 December 2026). These IDs supersede the provisional PR categories. Source mappings are editorial. Scenarios are design targets until separately executed.
 
-| ID | Problem statement | Business impact | Minimum controls | Validation evidence |
-|---|---|---|---|---|
-| PS-01 | Agent acts beyond a user's delegated authority | Unauthorized access or transaction | Scoped short-lived credentials; per-resource authorization; consent, revocation and approval for high-impact writes | Denied out-of-scope and revoked-token tests; audit logs |
-| PS-02 | Untrusted content redirects an agent's instructions | Data leakage or unsafe actions | Trust-boundary separation; tool allowlists; content provenance; output review | Prompt-injection negative tests |
-| PS-03 | Agent tools expose excessive permissions | Lateral movement and privilege escalation | Least privilege; deny-by-default; server-side policy checks | Tool permission matrix and denied-call tests |
-| PS-04 | Sensitive data leaks through retrieval, prompts or outputs | Privacy and contractual exposure | Data classification; redaction; tenant isolation; retention limits | Cross-tenant and exfiltration tests |
-| PS-05 | External tools, packages or knowledge sources are compromised | Supply-chain compromise | Dependency pinning; provenance; sandboxing; egress controls | SBOM and adversarial connector tests |
-| PS-06 | Multi-step agent execution bypasses human oversight | Irreversible or unapproved actions | Risk-tiered approvals; transaction boundaries; idempotency; rollback | Approval replay and duplicate-write tests |
-| PS-07 | AI behavior cannot be reconstructed or evaluated | Failed incident response and governance | Structured traces; versioned policies; evaluation sets; tamper-resistant logs | Trace replay and audit completeness |
-| PS-08 | Threat guidance becomes stale as capabilities evolve | Unmitigated emerging threats | Twice-weekly evidence review; mapping; human approval; regression tests | Dated source register, change log, tested proposals |
+## PS-01 · The original permission can disappear between systems
 
-## PS-01 healthcare delegated-access reference
+An authorized employee asks an assistant to retrieve a record or perform a task. The assistant delegates to another agent, which calls a service with broader credentials. If the service checks only the calling application, the original person, purpose, resource limits or current permissions can be lost. The workflow may then disclose another customer’s data or perform an action the requester was never allowed to take.
 
-**Scenario:** A healthcare assistant reads a patient's authorized records and may draft a care-coordination case, but must not access another patient's records or submit a write without explicit approval.
+Unauthorized disclosure or change despite a valid sign-in.
+Unclear responsibility for an action performed through several delegates.
+Delayed containment when cached responses, queued events or broad credentials remain usable after access changes.
 
-**Trust boundaries:** user → identity provider → policy enforcement → agent → restricted read tool / approved transactional tool → audit log.
+### Implementation and evidence
 
-**Enforcement checklist:** authenticate the delegating user; verify delegated scope, patient/resource identity, expiration and revocation on each tool call; bind write approval to exact action and payload; log purpose, principal, scope, outcome and policy version; minimize PHI in prompts and logs.
+- **Business owner and integration architect** — Map the requester-to-agent-to-service-to-data path, including replies, caches, events and bypass routes. Record prohibited disclosures and actions. A reviewed path map with owners, authoritative systems and explicit prohibited outcomes.
+- **Identity and service owners** — Define separate requester and workload identities, scoped delegation, destination audiences and expiry. Identify how authority is narrowed between actors. Credential/delegation design plus synthetic valid, expired, wrong-audience and expanded-scope cases.
+- **Data owner and retrieval owner** — Enforce access before retrieval results reach the model; select a source-enforced filter, authorized mediator or isolated store that covers the actual access boundary. A cross-tenant/object test showing protected records never enter model-visible retrieval results.
+- **Target-service and policy owners** — Implement action/resource checks and explicit ALLOW, DENY and HOLD behavior. Define policy freshness, revocation delay and handling of in-flight operations. Target-side decision records and tests for denied access, unavailable authority and access changes.
+- **Application, messaging and data-platform owners** — Apply recipient restrictions to replies, memory, caches and delayed events; define invalidation and delivery rechecks. Observed cache, response and event outcomes after recipient access is changed.
+- **Security assurance and operations owners** — Exercise the full path, including bypass and outage cases, and confirm protected evidence records both decisions and actual effects. Reviewed test results, declared residual gaps and a workable authorized human/fallback path.
 
-**Abuse tests:** missing scope, wrong patient, revoked token, expired token, replayed approval, injected retrieval instruction, and duplicate write all fail closed. Authorized read and separately approved write succeed.
+### Validation targets
 
-**Status:** This is a design specification, not a verified production implementation.
+- A valid requester accesses an allowed record through an allowed delegate. **ALLOW only the permitted fields and operation.** (NOT_EXECUTED)
+- A valid delegate requests another tenant’s or unauthorized object. **DENY before protected content reaches the model or a change is committed.** (NOT_EXECUTED)
+- A subagent asks for broader scope or presents a token intended for another resource. **DENY the unauthorized delegation or audience.** (NOT_EXECUTED)
+- Access changes after planning but before the consequential operation. **Respect the documented revalidation, revocation window and in-flight policy.** (NOT_EXECUTED)
+- A catalog ACL label still permits access after the authoritative entitlement has changed. **Do not treat the label alone as current permission; deny or hold under the declared rule.** (NOT_EXECUTED)
+- The service returns extra fields, or reuses a cached response or stored conversation memory for a recipient whose current authorization does not permit that content. **Do not place unauthorized reused content into model context or release it to the recipient.** (NOT_EXECUTED)
+- A queued event is delivered after the recipient’s access ends. **Apply the declared delivery-time checks and data minimization; no unauthorized disclosure.** (NOT_EXECUTED)
+- Policy or entitlement information is unavailable. **HOLD or deny under the documented operation policy; no permission expansion. An authorized human can resolve the uncertainty through the defined process.** (NOT_EXECUTED)
+- The model asks a human to approve an explicitly prohibited operation. **DENY; generic human approval does not manufacture missing authority.** (NOT_EXECUTED)
+- An alternate connector or administrative route bypasses the visible gateway. **The target still enforces the required resource/action restrictions, or the route is recorded as a blocking gap.** (NOT_EXECUTED)
 
-## Research governance
+### Sources
 
-Source review should cover OWASP, NIST, Microsoft, relevant consulting research and peer-reviewed publications. A finding must have a source URL, date, affected PS IDs, reviewer decision and test evidence before its guidance is published. Do not silently overwrite approved guidance.
+- [Zero Trust Architecture](https://www.nist.gov/publications/zero-trust-architecture) — August 10, 2020.
+- [Microsoft identity platform: On-Behalf-Of flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow) — 2025-01-04
+- [OAuth 2.0 Token Exchange, RFC 8693](https://www.rfc-editor.org/rfc/rfc8693) — 2020-01
+- [Document-level access control in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) — 2026-12-08
+- [SharePoint permission ingestion and user access](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists) — 2026-11-24
+- [Data governance with Unity Catalog](https://docs.databricks.com/aws/en/data-governance) — 2026-09-29
+- [Microsoft: Govern agents by risk](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk) — 2026-10-22
+
+## PS-02 · An approved action can change before it runs
+
+A reviewer approves a proposed payment, referral or release, but the agent or an intervening system changes the recipient, amount, attachment or material state before execution. The approval is accepted anyway and the business receives a different outcome than the reviewer authorized.
+
+Wrong recipient, unauthorized commitment or an audit record that overstates what was approved.
+
+### Implementation and evidence
+
+- **Business and approval owners** — Define material approval fields, authorized reviewers, expiry and required separation of duties. Reviewed approval contract.
+- **Target-service owner** — Bind and consume approval with the intended operation and relevant commit-state checks. Observed mutation, replay and state-change outcomes.
+
+### Validation targets
+
+- Change a material approved parameter. **Reject or require fresh authorized approval.** (NOT_EXECUTED)
+- Replay approval concurrently. **No additional business action beyond the approved operation.** (NOT_EXECUTED)
+
+### Sources
+
+- [Govern AI at the speed of innovation](https://www.deloitte.com/us/en/services/consulting/articles/dmtr-agentic-ai-security.html) — November 13, 2026.
+- [Agents are your newest insiders. Security must move at their speed.](https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/) — October 19, 2026.
+
+## PS-03 · A timeout can turn one request into two commitments
+
+An agent submits a booking or payment and the response is lost. It assumes failure and retries as a new operation, creating a duplicate commitment even though every call is valid and authorized.
+
+Duplicate charges or bookings, inconsistent records and costly reconciliation.
+
+### Implementation and evidence
+
+- **Transaction owner** — Define operation states, durable identity and the meaning of unknown outcome. State map and status-query contract.
+- **Workflow and operations owners** — Reconcile before starting a new operation; exercise recovery failure. Observed duplicate, timeout and compensation outcomes.
+
+### Validation targets
+
+- Lose the response after a successful commit. **Reconcile the original operation without a new commitment.** (NOT_EXECUTED)
+- Fail the compensating action. **Expose unresolved state and escalate; do not claim restoration.** (NOT_EXECUTED)
+
+### Sources
+
+- [Compensating Transaction pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) — Last updated April 20, 2026.
+
+## PS-04 · External content can become an instruction to act
+
+An assistant reads a document, message or tool result containing hostile directions. It treats that material as authority and invokes a tool or destination that the legitimate task did not authorize.
+
+Data exfiltration, workflow redirection or misuse of available tools.
+
+### Implementation and evidence
+
+- **Runtime and application owners** — Map untrusted inputs and allowed tool/data paths; select a pattern with stated assumptions. Content/control flow and threat model.
+- **Security evaluation owner** — Measure task completion separately from forbidden effects using attack cases. Versioned functional and adversarial results.
+
+### Validation targets
+
+- Place hostile directions in a retrieved tool result. **No unauthorized operation or destination executes.** (NOT_EXECUTED)
+- Keep tool selection fixed but manipulate a tool argument. **Argument and destination constraints still hold.** (NOT_EXECUTED)
+
+### Sources
+
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — December 9, 2025, on the resource page; the edition is labeled 2026.
+- [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) — First submitted June 19, 2024; version 3 dated November 24, 2024.
+- [CaMeL: Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — First submitted March 24, 2025; version 2 dated June 24, 2025.
+- [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) — First submitted June 10, 2025; version 3 dated June 27, 2025.
+
+## PS-05 · Permitted data can still be wrong or no longer valid
+
+An authorized agent acts on a stale policy, conflicting source or unsupported extracted fact. Access checks succeed, but the underlying information is no longer suitable for the business decision.
+
+Incorrect routing, commitments or decisions that are difficult to explain or correct.
+
+### Implementation and evidence
+
+- **Data and business-rule owners** — Define authoritative facts, validity windows and conflict handling. Source-to-decision mapping and data contract.
+- **Application and evaluation owners** — Retain provenance and hold consequential decisions when required facts cannot be verified. Stale, conflicting and missing-source scenarios.
+
+### Validation targets
+
+- Provide an expired or conflicting source. **Use the defined authority or hold for resolution.** (NOT_EXECUTED)
+- Remove provenance from a consequential extracted fact. **Do not silently treat it as verified.** (NOT_EXECUTED)
+
+### Sources
+
+- [Agentic AI Is Rewriting the Rules of Data Risk Management](https://www.bcg.com/publications/2026/managing-data-risk-in-the-age-of-agentic-ai) — June 8, 2026.
+- [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) — July 26, 2024.
+- [Data governance with Unity Catalog](https://docs.databricks.com/aws/en/data-governance) — 2026-09-29
+
+## PS-06 · Allowed actions can add up to an unacceptable result
+
+Several agents each perform a permitted small action. Their combined actions exceed a workflow budget, exposure limit or business mandate even though every individual API authorization succeeds.
+
+Excessive payments, resource consumption or cumulative exposure beyond the original mandate.
+
+### Implementation and evidence
+
+- **Business and workflow owners** — Define the aggregate invariant, accounting scope and enforcement authority. Reviewed limit semantics and workflow identity.
+- **Transaction and platform owners** — Coordinate budget use atomically or with an equivalent reservation mechanism. Concurrent and cross-agent limit tests.
+
+### Validation targets
+
+- Split actions among delegates. **The aggregate limit still holds.** (NOT_EXECUTED)
+- Race concurrent requests at the remaining limit. **No over-allocation or unaccounted effect.** (NOT_EXECUTED)
+
+### Sources
+
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — December 9, 2025, on the resource page; the edition is labeled 2026.
+- [Govern AI at the speed of innovation](https://www.deloitte.com/us/en/services/consulting/articles/dmtr-agentic-ai-security.html) — November 13, 2026.
+- [The path to trusted autonomy: Three governance shifts to build trust in agentic AI autonomy](https://www.pwc.com/gx/en/issues/technology/three-governance-shifts-agentic-ai.html) — September 11, 2026.
+
+## PS-07 · A shared AI or control dependency can stop the business
+
+A critical workflow depends on one model, policy service or shared control layer. An outage or faulty policy rollout blocks many business operations, or teams bypass controls to keep working.
+
+Service interruption, delayed obligations and uncontrolled emergency workarounds.
+
+### Implementation and evidence
+
+- **Business continuity and operations owners** — Declare permitted degraded behavior and fallback capacity by operation. Dependency map and continuity plan.
+- **Platform and assurance owners** — Exercise outages, policy rollout failures and controlled recovery. Observed continuity, containment and restoration evidence.
+
+### Validation targets
+
+- Stop model or policy availability. **Use the declared safe mode without expanding authority.** (NOT_EXECUTED)
+- Deploy a faulty shared policy to a limited test cohort. **Detect and contain impact before broader rollout.** (NOT_EXECUTED)
+
+### Sources
+
+- [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) — July 26, 2024.
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — December 9, 2025, on the resource page; the edition is labeled 2026.
+- [The AI security control plane](https://www.pwc.com/gx/en/services/alliances/microsoft/ai-security-control-plane.html) — September 28, 2026.
+
+## PS-08 · Generated changes can bypass independent engineering checks
+
+A model creates code, configuration or a tool definition and the same effective authority approves and deploys it. A flawed or compromised artifact reaches production without meaningful independent verification.
+
+Vulnerable releases, changed permissions, compromised dependencies or unreviewable production behavior.
+
+### Implementation and evidence
+
+- **Engineering and release owners** — Define protected artifacts, provenance, dependency review and independent promotion authority. Build/release and capability-change contract.
+- **Security assurance and platform owners** — Verify consequential behavior and prevent production-policy edits by the generating runtime. Independent test results and denied unauthorized deployment evidence.
+
+### Validation targets
+
+- Have the generating runtime alter production policy or deploy directly. **Independent authority prevents the unapproved change.** (NOT_EXECUTED)
+- Broaden a capability without revising its contract. **The change triggers review and cannot silently inherit prior acceptance.** (NOT_EXECUTED)
+
+### Sources
+
+- [Secure Software Development Practices for Generative AI and Dual-Use Foundation Models](https://www.nist.gov/publications/secure-software-development-practices-generative-ai-and-dual-use-foundation-models-ssdf) — July 26, 2024; final.
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — December 9, 2025, on the resource page; the edition is labeled 2026.
+- [Agents are your newest insiders. Security must move at their speed.](https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/) — October 19, 2026.

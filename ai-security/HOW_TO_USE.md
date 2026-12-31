@@ -2,7 +2,7 @@
 
 ## Start here
 1. Describe the AI use case, data involved, agent permissions, and trust boundaries.
-2. Select the most relevant security problem statement from the eight-problem catalog (catalog under development).
+2. Select the most relevant security problem statement from the eight-problem catalog in [the catalog](PROBLEM_STATEMENTS.md).
 3. Review the risk, business impact, controls, and implementation checklist.
 4. Use the healthcare user-delegated-access scenario as the detailed reference example.
 5. Validate controls with positive, negative, and abuse-case tests before approving changes.
@@ -26,7 +26,7 @@ flowchart TD
 ```
 
 ## Healthcare example: user-delegated access
-Document user identity, explicit consent, authorized scope, token lifetime, resource-level checks, audit trail, revocation, and human approval for high-impact actions. Include tests for expired delegation, cross-user access, missing scope, prompt injection, and replay. This is a checklist, not yet a completed reference implementation.
+Document user identity, explicit consent, authorized scope, token lifetime, resource-level checks, audit trail, revocation, and human approval for high-impact actions. Include tests for expired delegation, cross-user access, missing scope, prompt injection, and replay. Run the [synthetic walkthrough](README.md#ps-01-walkthrough) to check both tools.
 
 ## Twice-weekly evidence review — MVP acceptance criteria
 - Run a source review at least twice per week covering OWASP, NIST, Microsoft, major consultancies, and relevant peer-reviewed research.
@@ -36,4 +36,4 @@ Document user identity, explicit consent, authorized scope, token lifetime, reso
 - Test a new risk, an updated mitigation, an irrelevant finding, a duplicate, and source traceability.
 - Keep an auditable change history and require approval before merge or deployment.
 
-**Implementation status:** This document defines the workflow; scheduled execution, eight complete problem statements, landing-page diagram, and end-to-end tests still require implementation and verification.
+See the [operator instructions](OVERVIEW.md) for review decisions and failure recovery.

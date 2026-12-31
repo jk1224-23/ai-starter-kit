@@ -21,25 +21,26 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ai-security/research_state.json
-          key: ai-security-state-${{ github.run_id }}
+          key: ai-security-articles-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            ai-security-state-
+            ai-security-articles-v1-
       - name: Run configuration tests
         run: python -m unittest discover -s ai-security -p 'test_*.py' -v
       - name: Check research sources
         run: python ai-security/review_research.py
       - name: Save source fingerprints for next review
-        if: success()
+        if: always() && hashFiles('ai-security/research_state.json') != ''
         uses: actions/cache/save@v4
         with:
           path: ai-security/research_state.json
-          key: ai-security-state-${{ github.run_id }}
+          key: ai-security-articles-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload review evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ai-security-review
           path: |
+            ai-security/workflow_status.json
             ai-security/research_review.json
             ai-security/research_state.json
           if-no-files-found: warn

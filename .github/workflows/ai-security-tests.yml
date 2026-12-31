@@ -17,3 +17,5 @@ jobs:
           python-version: '3.12'
       - name: Run security guide regression tests
         run: python -m unittest discover -s ai-security -p 'test_*.py' -v
+      - name: Check all eight selections in Chrome
+        run: python ai-security/browser_check.py
