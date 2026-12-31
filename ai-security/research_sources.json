@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "review_days": [
+    "Tuesday",
+    "Friday"
+  ],
+  "sources": [
+    {
+      "name": "OWASP GenAI Security",
+      "url": "https://genai.owasp.org/"
+    },
+    {
+      "name": "NIST AI RMF",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "name": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/"
+    }
+  ],
+  "findings": []
+}
