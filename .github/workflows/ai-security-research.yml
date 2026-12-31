@@ -5,16 +5,35 @@ on:
     - cron: '0 13 * * 2,5'
 permissions:
   contents: read
+concurrency:
+  group: ai-security-research-review
+  cancel-in-progress: false
 jobs:
   review:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Restore previous source fingerprints
+        uses: actions/cache/restore@v4
+        with:
+          path: ai-security/research_state.json
+          key: ai-security-state-${{ github.run_id }}
+          restore-keys: |
+            ai-security-state-
+      - name: Run configuration tests
+        run: python -m unittest discover -s ai-security -p 'test_*.py' -v
       - name: Check research sources
         run: python ai-security/review_research.py
+      - name: Save source fingerprints for next review
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: ai-security/research_state.json
+          key: ai-security-state-${{ github.run_id }}
       - name: Upload review evidence
         if: always()
         uses: actions/upload-artifact@v4
