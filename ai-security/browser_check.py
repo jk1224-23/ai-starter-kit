@@ -1,31 +1,54 @@
-"""Run with installed Chrome on a hosted Linux runner."""
+"""Verify real CSS viewport sizes using same-document frames in Chrome."""
+import html
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 chrome = shutil.which('google-chrome') or shutil.which('chromium')
-html = Path(__file__).with_name('index.html').read_text()
+guide = Path(__file__).with_name('index.html').read_text()
 checks = """
 <script>
-['patient','approval','timeout','injection','stale','budget','outage','generated'].forEach((word,index)=>{
-  by('usecase').value=word;
-  by('usecase').dispatchEvent(new Event('input'));
-  by('show').click();
-  if(by('tag').textContent!=='PS-0'+(index+1) || !by('controls').children.length ||
-     !by('sources').children.length || document.documentElement.scrollWidth>innerWidth)
-     throw Error(word);
-});
-document.title='Passed eight selections';
+window.onload = () => {
+ const frame = document.querySelector('iframe');
+ const doc = frame.contentDocument;
+ const by = id => doc.getElementById(id);
+ const check = (ok, label) => {if (!ok) throw Error(label)};
+ check(frame.contentWindow.innerWidth === frame.width * 1, 'viewport');
+ doc.querySelectorAll('details').forEach(d=>d.open=true);
+ ['patient','approval','timeout','injection','stale','budget','outage','generated'].forEach((word,index)=>{
+   by('usecase').value=word;
+   by('usecase').dispatchEvent(new Event('input'));
+   by('show').click();
+   check(by('tag').textContent==='PS-0'+(index+1),word);
+   check(doc.activeElement===by('heading'),'focus');
+   check(by('controls').children.length && by('sources').children.length,'content');
+   check(by('validation').querySelectorAll('p').length===(index?2:10),'scenarios');
+   check(doc.documentElement.scrollWidth<=frame.clientWidth,'overflow '+word);
+ });
+ by('usecase').value='patient approval';
+ by('usecase').dispatchEvent(new Event('input'));
+ check(by('hint').textContent.includes('PS-01, PS-02'),'ambiguous');
+ by('risk').selectedIndex=1;
+ by('show').click();
+ check(by('tag').textContent==='PS-02','manual override');
+ const svg=doc.querySelector('svg').getBoundingClientRect();
+ for(const t of doc.querySelectorAll('svg text')){
+   const r=t.getBoundingClientRect();
+   check(r.left>=svg.left && r.right<=svg.right && r.bottom<=svg.bottom,'diagram');
+ }
+ document.title='Passed eight selections';
+};
 </script>
 """
 with tempfile.TemporaryDirectory() as directory:
     file = Path(directory)/'check.html'
-    file.write_text(html.replace('</html>',checks+'</html>'))
-    for width in (375,844,1440):
+    for width,height in [(320,640),(375,812),(768,1024),(844,390),(1440,900)]:
+        file.write_text(f'<!doctype html><meta charset="utf-8"><iframe width="{width}" '
+                        f'height="{height}" srcdoc="{html.escape(guide)}"></iframe>'+checks)
         out = subprocess.run([chrome,'--headless','--disable-gpu','--no-sandbox',
-            '--user-data-dir='+directory+'/profile',f'--window-size={width},800',
+            '--user-data-dir='+directory+'/profile','--enable-logging=stderr',
             '--dump-dom',file.as_uri()],capture_output=True,text=True,timeout=30,check=True)
         if '<title>Passed eight selections</title>' not in out.stdout:
-            raise RuntimeError(f'Browser check failed at {width}: {out.stderr[-500:]}')
-        print('Eight selections passed at requested width',width)
+            raise RuntimeError(f'Browser check failed at {width}: {out.stderr[-1200:]}')
+        print('Eight selections passed at',width,height)
