@@ -34,9 +34,9 @@ The Actions schedule targets Tuesdays and Fridays at 13:00 UTC once enabled on t
 
 The offline test uses a paraphrase of [Microsoft’s December 30 article](https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/) about integration permissions. Its expected match is PS-01. Subsequent changes in the test are synthetic.
 
-### Manual coverage when publishers block collection
+### Coverage
 
-On 31 December 2026, the automated check returned 503 for both McKinsey publications and 403 for BCG. The pages could be opened separately. Check the [McKinsey playbook](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders), [enterprise security analysis](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers) and [BCG data risk analysis](https://www.bcg.com/publications/2026/managing-data-risk-in-the-age-of-agentic-ai) directly. Record the retrieval date, source version, relevant IDs and review outcome in the review PR. Keep the automated failure visible until the collector succeeds.
+The Tuesday and Friday review checks nine sources. Microsoft Security, OWASP, Cloudflare AI and arXiv provide feeds. NIST, OWASP Top 10, OWASP Securing Agentic Applications V2, AgentDojo and BCG are pinned publications. The [McKinsey playbook](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders) and [enterprise analysis](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers) remain background reading only. Repeated automated reads failed on December 31, 2026. They are excluded from coverage, fingerprints and the review queue. Recheck them directly before relying on their content.
 
 A change to parsing rules can cause a one-time change in fingerprints. Compare the actual publication before treating any change as new guidance.
 
@@ -44,4 +44,4 @@ A change to parsing rules can cause a one-time change in fingerprints. Compare t
 
 Same-repository pull requests changing the collector, source registry or research workflow run the research job with read-only repository permissions. Each PR uses a separate cache prefix and concurrency group. The scheduled job continues to use its own state. Check the coverage rows, workflow_status.json and research_review.json in the ai-security-review artifact. A later attempt should restore the preceding cache.
 
-The collector retries a 502, 503 or 504 once unless the server specifies Retry-After. It does not retry a 403. If a consultation page fails, the error record includes a dated manual reference and a suggested review question. These references never count as live reads or overwrite fingerprints. Any missing source still fails the collection step.
+The collector retries a 502, 503 or 504 once unless the server specifies Retry-After. It does not retry a 403. If the BCG page fails, the error record includes a dated manual reference and a suggested review question. These references never count as live reads or overwrite fingerprints. Any missing source still fails the collection step.

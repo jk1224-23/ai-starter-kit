@@ -24,30 +24,6 @@
       "date": "2026-02-05"
     },
     {
-      "name": "McKinsey playbook",
-      "url": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders",
-      "title": "Deploying agentic AI with safety and security: A playbook for technology leaders",
-      "date": "October 16, 2025.",
-      "marker": "Deploying agentic AI with safety and security",
-      "manual_reference": {
-        "checked": "2026-12-31",
-        "problem": "PS-01",
-        "review_prompt": "Recheck object authorization at each delegated step, including the return path."
-      }
-    },
-    {
-      "name": "McKinsey enterprise",
-      "url": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers",
-      "title": "Securing the agentic enterprise: Opportunities for cybersecurity providers",
-      "date": "March 24, 2026.",
-      "marker": "Securing the agentic enterprise",
-      "manual_reference": {
-        "checked": "2026-12-31",
-        "problem": "PS-01",
-        "review_prompt": "Review workload identity and ownership when autonomous services share integrations."
-      }
-    },
-    {
       "name": "OWASP Top 10",
       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
       "title": "OWASP Top 10 for Agentic Applications for 2026",
@@ -72,6 +48,17 @@
         "problem": "PS-05",
         "review_prompt": "Validate provenance and freshness before an agent acts on data."
       }
+    },
+    {
+      "name": "Cloudflare AI",
+      "url": "https://blog.cloudflare.com/tag/ai/rss/"
+    },
+    {
+      "name": "OWASP Builder Guide",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "title": "Securing Agentic Applications V2",
+      "marker": "Securing Agentic Applications",
+      "date": "2026-11-10"
     }
   ]
 }
