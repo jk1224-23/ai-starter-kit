@@ -52,16 +52,22 @@ def collect(root, fetch):
     risks = json.loads((root/'catalog.json').read_text())
     state = root/'research_state.json'
     previous = json.loads(state.read_text()) if state.exists() else {}
-    errors, batch = [], {}
+    errors, batch, coverage = [], {}, []
     for source in json.loads((root/'research_sources.json').read_text())['sources']:
         try:
             rows = list(entries(source,fetch(source['url'])))
             if not rows:
                 raise ValueError('No usable articles')
+            coverage.append(dict(source=source['name'],status='live',count=len(rows)))
             for row in rows:
                 batch.setdefault(canonical_url(row['url']),dict(row,source=source['name']))
         except Exception as exc:
-            errors.append(dict(source=source['name'],url=source['url'],error=str(exc),checked_at=now))
+            failure = dict(source=source['name'],url=source['url'],error=str(exc),checked_at=now)
+            # A dated editorial note is never a live observation or a new fingerprint.
+            if 'manual_reference' in source:
+                failure['manual_reference'] = source['manual_reference']
+            errors.append(failure)
+            coverage.append(dict(source=source['name'],status='unavailable',count=0))
     events, hashes = run_review(batch.values(),previous.get('articles',{}),now)
     pending = previous.get('pending',{})
     for event in events:
@@ -88,7 +94,7 @@ def collect(root, fetch):
             raise ValueError('Incomplete review decision')
         if record['decision']!='HOLD' and pending.get(record['url'],{}).get('fingerprint')==record['fingerprint']:
             pending.pop(record['url'])
-    report=dict(checked_at=now,events=events,errors=errors,pending=pending)
+    report=dict(checked_at=now,coverage=coverage,events=events,errors=errors,pending=pending)
     for path, value in [(root/'research_review.json',report),(state,dict(articles=hashes,pending=pending))]:
         tmp=path.with_suffix('.tmp')
         tmp.write_text(json.dumps(value,indent=2)+'\n')

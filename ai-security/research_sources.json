@@ -28,14 +28,24 @@
       "url": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders",
       "title": "Deploying agentic AI with safety and security: A playbook for technology leaders",
       "date": "October 16, 2025.",
-      "marker": "Deploying"
+      "marker": "Deploying agentic AI with safety and security",
+      "manual_reference": {
+        "checked": "2026-12-31",
+        "problem": "PS-01",
+        "review_prompt": "Recheck object authorization at each delegated step, including the return path."
+      }
     },
     {
       "name": "McKinsey enterprise",
       "url": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers",
       "title": "Securing the agentic enterprise: Opportunities for cybersecurity providers",
       "date": "March 24, 2026.",
-      "marker": "Securing"
+      "marker": "Securing the agentic enterprise",
+      "manual_reference": {
+        "checked": "2026-12-31",
+        "problem": "PS-01",
+        "review_prompt": "Review workload identity and ownership when autonomous services share integrations."
+      }
     },
     {
       "name": "OWASP Top 10",
@@ -56,7 +66,12 @@
       "title": "Agentic AI Is Rewriting the Rules of Data Risk Management",
       "date": "June 8, 2026.",
       "url": "https://www.bcg.com/publications/2026/managing-data-risk-in-the-age-of-agentic-ai",
-      "marker": "agentic"
+      "marker": "Agentic AI Is Rewriting the Rules",
+      "manual_reference": {
+        "checked": "2026-12-31",
+        "problem": "PS-05",
+        "review_prompt": "Validate provenance and freshness before an agent acts on data."
+      }
     }
   ]
 }

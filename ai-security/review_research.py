@@ -4,6 +4,8 @@ import hashlib
 import json
 import pathlib
 import urllib.request
+from urllib.error import HTTPError
+from time import sleep
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -37,15 +39,29 @@ def review_sources(config, state, fetch, checked_at):
 
 
 def fetch_page(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "AI-Security-Research-Review/0.2"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        return response.read(2_000_000)
+    request = urllib.request.Request(url, headers={
+        "Accept": "text/html, application/xhtml+xml, application/rss+xml, application/xml, */*;q=0.5",
+        "Accept-Language": "en-US,en;q=0.9",
+    })
+    if not url.startswith(("https://www.bcg.com/", "https://www.mckinsey.com/")):
+        request = urllib.request.Request(url, headers={"User-Agent": "AI-Security-Research-Review/0.2"})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return response.read(2_000_000)
+        except HTTPError as exc:
+            if attempt or exc.code not in (502, 503, 504) or exc.headers.get("Retry-After"):
+                raise
+            sleep(2)
 
 
 def main():
     from collect import collect
     result = collect(ROOT, fetch_page)
     print(len(result['events']), 'items,', len(result['errors']), 'source errors')
+    for row in result['coverage']:
+        print(row['source'], row['status'], row['count'])
+    print('Pending human review:', len(result['pending']))
     if result['errors']:
         raise SystemExit(1)
 

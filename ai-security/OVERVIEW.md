@@ -39,3 +39,9 @@ The offline test uses a paraphrase of [Microsoft’s December 30 article](https:
 On 31 December 2026, the automated check returned 503 for both McKinsey publications and 403 for BCG. The pages could be opened separately. Check the [McKinsey playbook](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders), [enterprise security analysis](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers) and [BCG data risk analysis](https://www.bcg.com/publications/2026/managing-data-risk-in-the-age-of-agentic-ai) directly. Record the retrieval date, source version, relevant IDs and review outcome in the review PR. Keep the automated failure visible until the collector succeeds.
 
 A change to parsing rules can cause a one-time change in fingerprints. Compare the actual publication before treating any change as new guidance.
+
+### Verify before merging
+
+Same-repository pull requests changing the collector, source registry or research workflow run the research job with read-only repository permissions. Each PR uses a separate cache prefix and concurrency group. The scheduled job continues to use its own state. Check the coverage rows, workflow_status.json and research_review.json in the ai-security-review artifact. A later attempt should restore the preceding cache.
+
+The collector retries a 502, 503 or 504 once unless the server specifies Retry-After. It does not retry a 403. If a consultation page fails, the error record includes a dated manual reference and a suggested review question. These references never count as live reads or overwrite fingerprints. Any missing source still fails the collection step.
