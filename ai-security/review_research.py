@@ -47,7 +47,7 @@ def fetch_page(url):
         request = urllib.request.Request(url, headers={"User-Agent": "AI-Security-Research-Review/0.2"})
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(request, timeout=45 if url.startswith("https://link.springer.com/") else 20) as response:
                 return response.read(2_000_000)
         except HTTPError as exc:
             if attempt or exc.code not in (502, 503, 504) or exc.headers.get("Retry-After"):
@@ -62,6 +62,10 @@ def main():
     for row in result['coverage']:
         print(row['source'], row['status'], row['count'])
     print('Pending human review:', len(result['pending']))
+    print('Unmapped triage:', len(result['triage']))
+    print('Evidence proposals:',sum(len(x.get('proposals',[])) for x in result['pending'].values()))
+    for failure in result['errors']:
+        print(failure['source'],str(failure['error'])[:160])
     if result['errors']:
         raise SystemExit(1)
 

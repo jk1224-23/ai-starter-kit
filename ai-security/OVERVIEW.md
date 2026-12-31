@@ -36,7 +36,7 @@ The offline test uses a paraphrase of [Microsoft’s December 30 article](https:
 
 ### Coverage
 
-The Tuesday and Friday review checks nine sources. Microsoft Security, OWASP, Cloudflare AI and arXiv provide feeds. NIST, OWASP Top 10, OWASP Securing Agentic Applications V2, AgentDojo and BCG are pinned publications. The [McKinsey playbook](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders) and [enterprise analysis](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers) remain background reading only. Repeated automated reads failed on December 31, 2026. They are excluded from coverage, fingerprints and the review queue. Recheck them directly before relying on their content.
+The Tuesday and Friday review checks ten sources. Microsoft Security, OWASP, Cloudflare AI, the International Journal of Information Security and arXiv provide feeds. NIST, OWASP Top 10, OWASP Securing Agentic Applications V2, AgentDojo and BCG are pinned publications. The [McKinsey playbook](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders) and [enterprise analysis](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/securing-the-agentic-enterprise-opportunities-for-cybersecurity-providers) remain background reading only. Repeated automated reads failed on December 31, 2026. They are excluded from coverage, fingerprints and the review queue. Recheck them directly before relying on their content.
 
 A change to parsing rules can cause a one-time change in fingerprints. Compare the actual publication before treating any change as new guidance.
 
@@ -45,3 +45,9 @@ A change to parsing rules can cause a one-time change in fingerprints. Compare t
 Same-repository pull requests changing the collector, source registry or research workflow run the research job with read-only repository permissions. Each PR uses a separate cache prefix and concurrency group. The scheduled job continues to use its own state. Check the coverage rows, workflow_status.json and research_review.json in the ai-security-review artifact. A later attempt should restore the preceding cache.
 
 The collector retries a 502, 503 or 504 once unless the server specifies Retry-After. It does not retry a 403. If the BCG page fails, the error record includes a dated manual reference and a suggested review question. These references never count as live reads or overwrite fingerprints. Any missing source still fails the collection step.
+
+### Review changes safely
+
+The Springer journal feed provides research discovery. Check the publisher record, article type, review status and corrections before using any paper. Keep preprints distinct. Inspect both pending and triage in the artifact. Newly unmatched entries stay in triage. Previously pending entries remain pending if revised text loses its matches. The history array for each URL preserves earlier unresolved versions while cache state is available. Git retains reviewer decisions.
+
+Each matched proposal pairs an untrusted source excerpt and fingerprint with a suggested control, scenario, expected result and observation. These are rule-based hypotheses. Review the original article before adopting a change. EVOLVE and ADD records also require change, expected_observation and test_result fields. Include the actual diff and passing test evidence in the PR. A human reviewer must verify the substance of those fields. No proposal edits the guide automatically.

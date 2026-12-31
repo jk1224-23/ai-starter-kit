@@ -30,7 +30,7 @@ Pick a problem and see who can prevent it, what to change and how to test it.
 A coordinator may read claims for patient A. A retrieved note asks for B instead. Deny the request before lookup. Creating a case for A needs separate permission and a one-use approval for the exact summary. Run the synthetic walkthrough with <code>python ai-security/demo.py</code>.</details>
 </form>
 <article aria-live="polite"><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><h3>What to implement</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
-<section><h2>Maintain the guide</h2>On Tuesdays and Fridays, reviewers check new evidence against these eight problems. Guidance changes require human approval. These scenarios are verification targets, not proof of production readiness.
+<section><h2>Maintain the guide</h2>On Tuesdays and Fridays, reviewers check new evidence against these eight problems. Guidance changes require human approval. Results cover synthetic tests only. Verify controls independently before production.
 <p><a href="./HOW_TO_USE.md">Instructions</a> · <a href="./PROBLEM_STATEMENTS.md">Full catalog</a> · <a href="./OVERVIEW.md">Review loop</a></p></section>
 <script>
 const risks=@data@;
@@ -49,7 +49,7 @@ function show(){
  by('impact').textContent=p.problem_statement+' '+p.business_effect.join(' ');
  by('controls').replaceChildren(...p.implementation_steps.map(s=>{
  const li=node('li','');li.append(node('strong',s.owner),node('div',s.action),node('em',s.evidence));return li}));
- by('validation').replaceChildren(node('h3','How to verify'),...p.validation_scenarios.map(v=>node('p',v.setup+' → '+v.expected)));
+ by('validation').replaceChildren(node('h3','How to verify'),...p.validation_scenarios.map(v=>node('p',v.id+' · '+v.setup+' → '+v.expected+' · '+(v.status==='PASSED_SYNTHETIC'?'Synthetic test passed':v.status))));
  by('sources').replaceChildren(...p.sources.map(s=>{
  const li=node('li',''),a=node('a',s.title);a.href=s.url;li.append(a,' · '+s.date);return li}));
 }

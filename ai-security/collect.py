@@ -1,5 +1,6 @@
 """Read public feed entries and pinned publications. Never fetch feed-provided URLs."""
 import json
+from proposals import propose
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
@@ -39,7 +40,7 @@ def entries(source, raw):
             continue
         title = row.findtext('{*}title','').strip()
         date = row.findtext('{*}pubDate') or row.findtext('{*}published')
-        body = row.findtext('{*}encoded') or row.findtext('{*}content') or row.findtext('{*}description') or row.findtext('{*}summary') or ''
+        body = row.findtext('{*}encoded') or row.findtext('{*}content') or (''.join(row.find('{*}description').itertext()) if row.find('{*}description') is not None else None) or row.findtext('{*}summary') or ''
         if title:
             yield dict(url=url,title=title,date=date,html=title+' '+body)
 
@@ -70,35 +71,55 @@ def collect(root, fetch):
             coverage.append(dict(source=source['name'],status='unavailable',count=0))
     events, hashes = run_review(batch.values(),previous.get('articles',{}),now)
     pending = previous.get('pending',{})
+    triage = previous.get('triage',{})
+    history = previous.get('history',{})
     for event in events:
         url = event['url']
         item = batch[url]
-        text = normalized_text(item['html']).lower()
-        ids = [p['id'] for p,terms in zip(risks,RULES,strict=True) if any(t in text for t in terms)]
+        proposals = propose(risks, RULES, item, event)
+        ids = [p['id'] for p in proposals]
         event.update(title=item['title'],published=item['date'],source=item['source'],ids=ids,
                      confidence='keyword match only' if ids else 'no match')
-        if event['status']=='unchanged':
+        old = pending.get(url) or triage.get(url)
+        if event['status']=='unchanged' and not old and 'triage' in previous:
             continue
-        pending.pop(url,None)
+        if old and event['status']=='changed':
+            history.setdefault(url,[]).append(old)
         if not ids:
             event['review_status']='unmapped'
+        elif not item['date']:
+            event['review_status']='verify-date'
         else:
-            if not item['date']:
-                event['review_status']='verify-date'
-            event['proposals']=[dict(id=p['id'],baseline=p['implementation_steps'][0]['action'],
-                candidate='Review whether to add a regression case for '+item['title'],
-                test=p['validation_scenarios'][0]['expected']) for p in risks if p['id'] in ids]
+            event['review_status']='needs-human-review'
+        event['proposals']=proposals
+        # Unresolved items stay visible even when all matches disappear.
+        if ids or url in pending:
             pending[url]=event
-    for record in json.loads((root/'decisions.json').read_text()):
+            triage.pop(url,None)
+        else:
+            triage[url]=event
+    decisions=json.loads((root/'decisions.json').read_text())
+    for record in decisions:
         if record['decision'] not in ('KEEP','EVOLVE','ADD','HOLD') or not all(record.get(k) for k in ('reviewer','reason','date','evidence','fingerprint','url')):
             raise ValueError('Incomplete review decision')
-        if record['decision']!='HOLD' and pending.get(record['url'],{}).get('fingerprint')==record['fingerprint']:
-            pending.pop(record['url'])
-    report=dict(checked_at=now,coverage=coverage,events=events,errors=errors,pending=pending)
-    for path, value in [(root/'research_review.json',report),(state,dict(articles=hashes,pending=pending))]:
+        if record['decision'] in ('EVOLVE','ADD') and not all(
+                str(record.get(k) or '').strip() for k in ('change','expected_observation','test_result')):
+            raise ValueError('Missing evidence-specific change, observation or test result')
+        url=record['url']
+        for queue in (pending,triage):
+            row=queue.get(url)
+            if row and row['fingerprint']==record['fingerprint']:
+                if record['decision']=='HOLD':
+                    row['review_status']='held'
+                else:
+                    queue.pop(url)
+    report=dict(checked_at=now,coverage=coverage,events=events,errors=errors,
+                pending=pending,triage=triage,history=history,decisions=decisions)
+    for path, value in [(root/'research_review.json',report),(state,dict(
+            articles=hashes,pending=pending,triage=triage,history=history))]:
         tmp=path.with_suffix('.tmp')
         tmp.write_text(json.dumps(value,indent=2)+'\n')
         tmp.replace(path)
     update_status(ledger,'collection','failed' if errors else 'passed',
-                  [dict(items=len(events),errors=len(errors),pending=len(pending))])
+                  [dict(items=len(events),errors=len(errors),pending=len(pending),triage=len(triage))])
     return report

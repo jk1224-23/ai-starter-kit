@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from datetime import datetime
 import hashlib
+from threading import Lock
 import json
 
 class Denied(PermissionError):
@@ -33,7 +34,13 @@ class Engine:
     cases: dict = field(default_factory=dict)
     audit: list = field(default_factory=list)
 
+    lock: Lock = field(default_factory=Lock, repr=False, compare=False)
+
     def execute(self, tool, delegation, patient, now, payload=None, approval=None):
+        with self.lock:
+            return self._execute(tool, delegation, patient, now, payload, approval)
+
+    def _execute(self, tool, delegation, patient, now, payload, approval):
         outcome = 'denied'
         try:
             if now.tzinfo is None or delegation.expires.tzinfo is None:

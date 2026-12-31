@@ -44,4 +44,11 @@ The synthetic identity provider supplies a principal, patient, expiry, revocatio
 | Exact approved summary | Allow once | One case |
 | Repeat approval | Deny | Still one case |
 
-The example assumes trusted time and a single process. Duplicate detection uses patient and summary within one run. Production needs verified identity and consent, tenant binding, atomic durable idempotency, an approval store, minimum-field responses and protected audit records. No patient systems are connected. The demo does not execute every scenario in the catalog.
+The example assumes trusted time and a single process. Duplicate detection uses patient and summary within one run. Production needs verified identity and consent, tenant binding, atomic durable idempotency, an approval store, minimum-field responses and protected audit records. No patient systems are connected. The demo covers six actions. Run the full simulation suite below.
+
+## Run the 24 healthcare simulations
+
+From the repository root run `python -m unittest discover -s ai-security -p 'test_matrix.py' -v`.
+Each test name matches a catalog ID. One additional check compares the test inventory with the catalog. The PR test log is the current run record. Catalog labels describe the last local validation and require a fresh passing run before release.
+
+The lab models claims access, case creation, fact verification, referral limits and policy releases with synthetic identities and in-memory state. Its threads share a single process. A simulated clock, service failure or rollback does not verify a real integration. The tool engine checks approvals under a process-local lock. The lab adds separate controls for delivery, fallback and reconciliation. Production control evidence remains uncollected.
