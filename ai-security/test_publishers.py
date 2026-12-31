@@ -51,3 +51,20 @@ class PublisherTests(unittest.TestCase):
             self.assertFalse(failed['events'])
             self.assertEqual(state, (root/'research_state.json').read_bytes())
             self.assertEqual(failed['pending'], first['pending'])
+
+    @patch('review_research.render_article')
+    @patch('urllib.request.urlopen')
+    def test_render_on_transient_failure_only(self, request, render):
+        url = next(s['url'] for s in json.loads((ROOT/'research_sources.json').read_text())['sources']
+                   if s['name']=='McKinsey playbook')
+        for code, headers in [(403, {}), (503, {'Retry-After':'60'})]:
+            request.side_effect = HTTPError(url, code, 'offline', headers, None)
+            with self.assertRaises(HTTPError):
+                fetch_page(url)
+        render.assert_not_called()
+        request.side_effect = TimeoutError()
+        render.return_value = b'Error'
+        with self.assertRaises(ValueError):
+            fetch_page(url)
+        render.return_value = b'Agentic security controls ' * 200
+        self.assertEqual(fetch_page(url), render.return_value)

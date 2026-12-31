@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Review-only source fingerprint monitor. Never publishes guidance automatically."""
 import hashlib
+import shutil
+import subprocess
+import tempfile
+from urllib.error import URLError
 import json
 import pathlib
 import urllib.request
@@ -38,19 +42,52 @@ def review_sources(config, state, fetch, checked_at):
     return events, updated
 
 
+def render_article(url):
+    """Render the pinned public article in a disposable, sandboxed browser."""
+    browser = shutil.which("google-chrome") or shutil.which("chromium")
+    if not browser:
+        raise RuntimeError("Chrome unavailable")
+    with tempfile.TemporaryDirectory() as profile:
+        result = subprocess.run(
+            [browser, "--headless", "--disable-extensions", "--disable-background-networking",
+             "--user-data-dir=" + profile, "--dump-dom", url],
+            capture_output=True, timeout=40, check=True, env={"HOME": profile, "PATH": "/usr/bin:/bin"})
+        return result.stdout
+
+
 def fetch_page(url):
+    if not url.startswith("https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/"):
+        return direct(url)
+    try:
+        return direct(url, attempts=1)
+    except HTTPError as exc:
+        if exc.code not in (502, 503, 504) or exc.headers.get("Retry-After"):
+            raise
+        reason = str(exc)
+    except (TimeoutError, URLError) as exc:
+        reason = str(exc)
+    print("Direct request failed:", reason, "Trying Chrome for", url)
+    data = render_article(url)
+    from article_monitor import normalized_text
+    body = normalized_text(data.decode("utf8", "replace"))
+    if len(body) < 3000 or "agentic" not in body.lower():
+        raise ValueError("Browser returned no verified article after " + reason)
+    return data
+
+
+def direct(url, attempts=2):
     request = urllib.request.Request(url, headers={
         "Accept": "text/html, application/xhtml+xml, application/rss+xml, application/xml, */*;q=0.5",
         "Accept-Language": "en-US,en;q=0.9",
     })
     if not url.startswith(("https://www.bcg.com/", "https://www.mckinsey.com/")):
         request = urllib.request.Request(url, headers={"User-Agent": "AI-Security-Research-Review/0.2"})
-    for attempt in range(2):
+    for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
                 return response.read(2_000_000)
         except HTTPError as exc:
-            if attempt or exc.code not in (502, 503, 504) or exc.headers.get("Retry-After"):
+            if attempt + 1 == attempts or exc.code not in (502, 503, 504) or exc.headers.get("Retry-After"):
                 raise
             sleep(2)
 
@@ -62,6 +99,8 @@ def main():
     for row in result['coverage']:
         print(row['source'], row['status'], row['count'])
     print('Pending human review:', len(result['pending']))
+    for failure in result['errors']:
+        print(failure['source'], repr(failure['error'])[:180])
     if result['errors']:
         raise SystemExit(1)
 
