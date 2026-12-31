@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from build import render, ROOT
-from collect import collect
+from collect import collect, entries
 from demo import walkthrough
 from workflow_status import read_status
 
@@ -23,6 +23,13 @@ class Acceptance(unittest.TestCase):
                 self.assertTrue(source['url'].startswith('https://'))
         for name,body in render().items():
             self.assertEqual((ROOT/name).read_text(), body)
+
+    def test_full_feed_content(self):
+        rss = b"""<rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+        <item><title>Update</title><link>https://example.org/post</link>
+        <description>Read more</description><content:encoded>Application identity</content:encoded>
+        </item></channel></rss>"""
+        self.assertIn('Application identity', next(entries({},rss))['html'])
 
     def test_healthcare(self):
         self.assertEqual(len(walkthrough()),6)

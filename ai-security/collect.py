@@ -39,7 +39,7 @@ def entries(source, raw):
             continue
         title = row.findtext('{*}title','').strip()
         date = row.findtext('{*}pubDate') or row.findtext('{*}published')
-        body = row.findtext('{*}description') or row.findtext('{*}summary') or ''
+        body = row.findtext('{*}encoded') or row.findtext('{*}content') or row.findtext('{*}description') or row.findtext('{*}summary') or ''
         if title:
             yield dict(url=url,title=title,date=date,html=title+' '+body)
 
