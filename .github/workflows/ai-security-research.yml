@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/ai-security-research.yml'
       - 'ai-security/collect.py'
+      - 'ai-security/research_figures.py'
       - 'ai-security/research_sources.json'
       - 'ai-security/review_research.py'
   workflow_dispatch:
@@ -17,6 +18,8 @@ concurrency:
 jobs:
   review:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    outputs:
+      figures: ${{ steps.snapshot.outputs.figures }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,6 +40,9 @@ jobs:
         run: python -m unittest discover -s ai-security -p 'test_*.py' -v
       - name: Check research sources
         run: python ai-security/review_research.py
+      - name: Calculate landing page figures
+        id: snapshot
+        run: python ai-security/research_figures.py >> "$GITHUB_OUTPUT"
       - name: Save source fingerprints for next review
         if: always() && hashFiles('ai-security/research_state.json') != ''
         uses: actions/cache/save@v5
@@ -53,3 +59,10 @@ jobs:
             ai-security/research_review.json
             ai-security/research_state.json
           if-no-files-found: error
+  snapshot:
+    needs: review
+    runs-on: ubuntu-latest
+    name: Research totals v1 / ${{ needs.review.outputs.figures }}
+    steps:
+      - name: Record verified counts
+        run: echo 'Sources / items / proposals / pending = ${{ needs.review.outputs.figures }}' >> "$GITHUB_STEP_SUMMARY"

@@ -4,7 +4,7 @@
 
 [How to use the guide](HOW_TO_USE.md) · [Eight problems](PROBLEM_STATEMENTS.md) · [Research loop](OVERVIEW.md)
 
-Open [index.html](index.html) locally in a browser. GitHub shows its source. Enter a synthetic description, choose a suggested problem, then select **Show controls and tests**. The page runs offline. Keyword matches are prompts for review and may miss related problems.
+Open [index.html](index.html) locally in a browser. GitHub shows its source. Enter a synthetic description, choose a suggested problem, then select **Show controls and tests**. The guide works offline. The research panel checks public GitHub Actions metadata on load, when returning to the tab and every ten minutes while visible. It sends no scenario inputs. Cached figures or the bundled dated snapshot remain available offline. Keyword matches are prompts for review and may miss related problems.
 
 ```mermaid
 flowchart TD

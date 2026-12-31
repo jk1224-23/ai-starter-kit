@@ -43,12 +43,12 @@ label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:li
 <button id="show">Show controls and tests →</button>
 <details><summary>Run the healthcare demo</summary>From the repository root, run <code>python ai-security/demo.py</code> to check the six synthetic actions. The buttons above illustrate decisions locally.</details></form>
 <article id="implement" aria-live="polite"><span class="label">03 / Implement · </span><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><details><summary>Business impact</summary><ul id="effects"></ul></details><h3>Controls by owner</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
-<section id="research"><div class="label">Research snapshot · 31 Dec 2026</div><h2>How the guide stays current</h2>
-<div class="row"><strong>10 sources checked</strong><strong>139 items scanned</strong><strong>112 proposed changes</strong><strong>67 awaiting review</strong></div>
+<section id="research"><div class="label" id="stamp">Offline snapshot · 31 Dec 2026</div><h2>How the guide stays current</h2>
+<div class="row" id="figures" aria-live="polite"><strong>10 sources checked</strong><strong>139 items scanned</strong><strong>112 proposed changes</strong><strong>67 awaiting review</strong></div>
 <p>All sources responded. Reviewers check evidence and tests before changing guidance. The Tuesday and Friday schedule starts on the default branch.</p>
 <details><summary>Sources and proposed tests</summary>Microsoft Security, OWASP feed, Cloudflare AI, arXiv, International Journal of Information Security, NIST, OWASP Top 10, AgentDojo, BCG and OWASP Builder Guide.
 <ul><li>PS-01 · Compare gateway decisions with target audit records on alternate routes.</li><li>PS-04 · Compare the requested tool with actual actions after an untrusted note.</li></ul></details>
-<a href="https://github.com/jk1224-23/ai-starter-kit/actions/workflows/ai-security-research.yml">Check latest workflow runs ↗</a></section>
+<a id="run" href="https://github.com/jk1224-23/ai-starter-kit/actions/workflows/ai-security-research.yml">Check latest workflow runs ↗</a></section>
 <footer><a href="./HOW_TO_USE.md">Instructions</a><a href="./PROBLEM_STATEMENTS.md">Full catalog</a><a href="./OVERVIEW.md">Review loop</a></footer>
 <script>
 const risks=@data@;
@@ -88,4 +88,51 @@ function choose(i,fill){
 }
 choices.forEach((b,i)=>b.onclick=()=>choose(i,true));
 choose(0,false);show();
+const repo='jk1224-23/ai-starter-kit';
+const api='https://api.github.com/repos/'+repo+'/actions/';
+const workflow='ai-security-research.yml';
+const storageKey='ai-security-research-v1';
+let last, refreshing=false;
+function display(snapshot,mode){
+ if(!snapshot || !Number.isSafeInteger(snapshot.id) ||
+    !Array.isArray(snapshot.values) || snapshot.values.length!==4 ||
+    !snapshot.values.every(v=>Number.isSafeInteger(v)&&v>=0) ||
+    !Number.isFinite(Date.parse(snapshot.time)))return;
+ if(last && Date.parse(snapshot.time)<Date.parse(last.time))return;
+ last=snapshot;
+ const labels=['sources checked','items scanned','proposed changes','awaiting review'];
+ by('figures').replaceChildren(...labels.map((label,i)=>node('strong',snapshot.values[i]+' '+label)));
+ by('stamp').textContent=mode+' · '+new Date(snapshot.time).toISOString().slice(0,16).replace('T',' ')+' UTC';
+ by('run').href='https://github.com/'+repo+'/actions/runs/'+snapshot.id;
+ by('run').textContent='View research run ↗';
+}
+async function readActions(path){
+ const response=await fetch(api+path,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('Actions unavailable');
+ return response.json();
+}
+async function refresh(){
+ if(refreshing||document.hidden)return;
+ refreshing=true;
+ try{
+  const data=await readActions('workflows/'+workflow+'/runs?status=success&per_page=30');
+  const eligible=data.workflow_runs.filter(r=>r.conclusion==='success'&&r.status==='completed'&&
+   r.head_repository?.full_name===repo&&r.path==='.github/workflows/'+workflow);
+  // Use the draft preview only until this workflow runs successfully on main.
+  const run=eligible.find(r=>r.head_branch==='main'&&['schedule','workflow_dispatch'].includes(r.event))||
+   eligible.find(r=>r.head_branch==='feature/ai-security-mvp'&&r.event==='pull_request');
+  if(!run||!Number.isSafeInteger(run.id))throw Error('No completed review');
+  const jobs=await readActions('runs/'+run.id+'/jobs');
+  const match=jobs.jobs.find(j=>j.conclusion==='success'&&j.name.startsWith('Research totals v1 / '))?.name.match(/^Research totals v1 \/ (\d+)\/(\d+)\/(\d+)\/(\d+)$/);
+  if(!match)throw Error('No totals');
+  display({id:run.id,time:run.updated_at,values:match.slice(1).map(Number)},'Verified run');
+  try{localStorage.setItem(storageKey,JSON.stringify(last))}catch{}
+ }catch{
+  if(last)display(last,'Cached run');
+ }finally{refreshing=false}
+}
+try{display(JSON.parse(localStorage.getItem(storageKey)),'Cached run')}catch{}
+refresh();
+setInterval(refresh,600000);
+document.addEventListener('visibilitychange',refresh);
 </script></html>
