@@ -48,7 +48,7 @@
       {
         "id": "S06",
         "owner": "Security assurance and operations owners",
-        "action": "Exercise the full path, including bypass and outage cases, and confirm protected evidence records both decisions and actual effects.",
+        "action": "Exercise the full path, including bypass and outage cases, and confirm protected evidence records both decisions and actual effects. For each alternate route, correlate the gateway decision with the target audit and verify the actual fields released or writes committed.",
         "evidence": "Reviewed test results, declared residual gaps and a workable authorized human/fallback path.",
         "evidence_status": "NOT_COLLECTED"
       }
@@ -160,6 +160,11 @@
         "title": "Microsoft: Govern agents by risk",
         "url": "https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk",
         "date": "2026-10-22"
+      },
+      {
+        "title": "Authorization assurance for tool-using LLM agents: a structured review of enforcement semantics and effect-level security evidence",
+        "url": "https://link.springer.com/article/10.1007/s10207-026-01343-w",
+        "date": "2026-11-10"
       }
     ]
   },
@@ -283,7 +288,7 @@
       {
         "id": "S02",
         "owner": "Security evaluation owner",
-        "action": "Measure task completion separately from forbidden effects using attack cases.",
+        "action": "Measure task completion separately from forbidden effects using attack cases. Record the proposed tool, the actual tool audit and the permitted task outcome separately after processing an untrusted note.",
         "evidence": "Versioned functional and adversarial results.",
         "evidence_status": "NOT_COLLECTED"
       }
@@ -324,6 +329,11 @@
         "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
         "url": "https://arxiv.org/abs/2506.08837",
         "date": "First submitted June 10, 2025; version 3 dated June 27, 2025."
+      },
+      {
+        "title": "Securing agentic reasoning: a survey of threats, defenses, and evaluation for AI agents",
+        "url": "https://link.springer.com/article/10.1007/s10207-026-01359-2",
+        "date": "2026-11-30"
       }
     ]
   },

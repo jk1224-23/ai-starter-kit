@@ -42,7 +42,13 @@ label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:li
 <label for="risk">Review a problem</label><select id="risk">@options@</select>
 <button id="show">Show controls and tests →</button>
 <details><summary>Run the healthcare demo</summary>From the repository root, run <code>python ai-security/demo.py</code> to check the six synthetic actions. The buttons above illustrate decisions locally.</details></form>
-<article id="implement" aria-live="polite"><span class="label">03 / Implement · </span><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><details><summary>Business impact</summary><ul id="effects"></ul></details><h3>Controls by owner</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
+<article id="implement" aria-live="polite"><span class="label">03 / Implement · </span><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><details><summary>Business impact</summary><ul id="effects"></ul></details><p id="standard"></p><a href="#resources">Download review templates ↓</a><h3>Controls by owner</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
+<section style="margin-top:20px" id="resources"><div class="label">Review toolkit</div>
+<h2>Plan your own assessment</h2>
+<p>Document trust boundaries, then assign owners and collect evidence for the 24 tests. The mappings are partial and do not establish compliance.</p>
+<div class="row"><a download="architecture-review.md" href="@architecture-review.md@">Architecture template ↓ MD</a>
+<a download="control-register.csv" href="@control-register.csv@">Control register ↓ CSV</a>
+<a download="STANDARDS.md" href="@STANDARDS.md@">Standards crosswalk ↓ MD</a></div></section>
 <section id="research"><div class="label" id="stamp">Offline snapshot · 31 Dec 2026</div><h2>How the guide stays current</h2>
 <div class="row" id="figures" aria-live="polite"><strong>10 sources checked</strong><strong>139 items scanned</strong><strong>112 proposed changes</strong><strong>67 awaiting review</strong></div>
 <p>All sources responded. Reviewers check evidence and tests before changing guidance. The Tuesday and Friday schedule starts on the default branch.</p>
@@ -51,6 +57,7 @@ label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:li
 <a id="run" href="https://github.com/jk1224-23/ai-starter-kit/actions/workflows/ai-security-research.yml">Check latest workflow runs ↗</a></section>
 <footer><a href="./HOW_TO_USE.md">Instructions</a><a href="./PROBLEM_STATEMENTS.md">Full catalog</a><a href="./OVERVIEW.md">Review loop</a></footer>
 <script>
+const matrix=@matrix@;
 const risks=@data@;
 const by=id=>document.getElementById(id);
 const patterns=[/patient|claims?|delegat|permission|identity|tenant|consent|access/i,/approv|payload|recipient/i,/timeout|retry|duplicate|idempoten/i,/injection|untrusted|email|retrieved|external content/i,/stale|outdated|provenance|incorrect/i,/cumulative|budget|aggregate|quota/i,/outage|continuity|failover|unavailable/i,/generated|pull request|code review|pipeline/i];
@@ -63,6 +70,7 @@ function node(tag,text){const el=document.createElement(tag);el.textContent=text
 function show(){
  const p=risks[+by('risk').value];
  by('tag').textContent=p.id;
+ by('standard').textContent='NIST SP 800-53 Rev. 5 · '+matrix[p.id].join(' · ');
  by('heading').textContent=p.title;
  by('impact').textContent=p.problem_statement;by('effects').replaceChildren(...p.business_effect.map(t=>node('li',t)));
  by('controls').replaceChildren(...p.implementation_steps.map(s=>{

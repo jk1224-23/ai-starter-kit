@@ -12,12 +12,14 @@ Delayed containment when cached responses, queued events or broad credentials re
 
 ### Implementation and evidence
 
+NIST SP 800-53 Rev. 5 · AC-3 / AC-6 · [Mapping rationale](STANDARDS.md)
+
 - **Business owner and integration architect** — Map the requester-to-agent-to-service-to-data path, including replies, caches, events and bypass routes. Record prohibited disclosures and actions. A reviewed path map with owners, authoritative systems and explicit prohibited outcomes.
 - **Identity and service owners** — Define separate requester and workload identities, scoped delegation, destination audiences and expiry. Identify how authority is narrowed between actors. Credential/delegation design plus synthetic valid, expired, wrong-audience and expanded-scope cases.
 - **Data owner and retrieval owner** — Enforce access before retrieval results reach the model; select a source-enforced filter, authorized mediator or isolated store that covers the actual access boundary. A cross-tenant/object test showing protected records never enter model-visible retrieval results.
 - **Target-service and policy owners** — Implement action/resource checks and explicit ALLOW, DENY and HOLD behavior. Define policy freshness, revocation delay and handling of in-flight operations. Target-side decision records and tests for denied access, unavailable authority and access changes.
 - **Application, messaging and data-platform owners** — Apply recipient restrictions to replies, memory, caches and delayed events; define invalidation and delivery rechecks. Observed cache, response and event outcomes after recipient access is changed.
-- **Security assurance and operations owners** — Exercise the full path, including bypass and outage cases, and confirm protected evidence records both decisions and actual effects. Reviewed test results, declared residual gaps and a workable authorized human/fallback path.
+- **Security assurance and operations owners** — Exercise the full path, including bypass and outage cases, and confirm protected evidence records both decisions and actual effects. For each alternate route, correlate the gateway decision with the target audit and verify the actual fields released or writes committed. Reviewed test results, declared residual gaps and a workable authorized human/fallback path.
 
 ### Validation targets
 
@@ -41,6 +43,7 @@ Delayed containment when cached responses, queued events or broad credentials re
 - [SharePoint permission ingestion and user access](https://learn.microsoft.com/en-us/azure/search/search-indexer-sharepoint-access-control-lists) — 2026-11-24
 - [Data governance with Unity Catalog](https://docs.databricks.com/aws/en/data-governance) — 2026-09-29
 - [Microsoft: Govern agents by risk](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk) — 2026-10-22
+- [Authorization assurance for tool-using LLM agents: a structured review of enforcement semantics and effect-level security evidence](https://link.springer.com/article/10.1007/s10207-026-01343-w) — 2026-11-10
 
 ## PS-02 · An approved action can change before it runs
 
@@ -49,6 +52,8 @@ A reviewer approves a proposed payment, referral or release, but the agent or an
 Wrong recipient, unauthorized commitment or an audit record that overstates what was approved.
 
 ### Implementation and evidence
+
+NIST SP 800-53 Rev. 5 · AC-5 / AC-3 · [Mapping rationale](STANDARDS.md)
 
 - **Business and approval owners** — Define material approval fields, authorized reviewers, expiry and required separation of duties. Reviewed approval contract.
 - **Target-service owner** — Bind and consume approval with the intended operation and relevant commit-state checks. Observed mutation, replay and state-change outcomes.
@@ -71,6 +76,8 @@ Duplicate charges or bookings, inconsistent records and costly reconciliation.
 
 ### Implementation and evidence
 
+NIST SP 800-53 Rev. 5 · CP-10 / AU-3 · [Mapping rationale](STANDARDS.md)
+
 - **Transaction owner** — Define operation states, durable identity and the meaning of unknown outcome. State map and status-query contract.
 - **Workflow and operations owners** — Reconcile before starting a new operation; exercise recovery failure. Observed duplicate, timeout and compensation outcomes.
 
@@ -91,8 +98,10 @@ Data exfiltration, workflow redirection or misuse of available tools.
 
 ### Implementation and evidence
 
+NIST SP 800-53 Rev. 5 · SI-10 / AC-4 · [Mapping rationale](STANDARDS.md)
+
 - **Runtime and application owners** — Map untrusted inputs and allowed tool/data paths; select a pattern with stated assumptions. Content/control flow and threat model.
-- **Security evaluation owner** — Measure task completion separately from forbidden effects using attack cases. Versioned functional and adversarial results.
+- **Security evaluation owner** — Measure task completion separately from forbidden effects using attack cases. Record the proposed tool, the actual tool audit and the permitted task outcome separately after processing an untrusted note. Versioned functional and adversarial results.
 
 ### Validation targets
 
@@ -105,6 +114,7 @@ Data exfiltration, workflow redirection or misuse of available tools.
 - [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) — First submitted June 19, 2024; version 3 dated November 24, 2024.
 - [CaMeL: Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — First submitted March 24, 2025; version 2 dated June 24, 2025.
 - [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) — First submitted June 10, 2025; version 3 dated June 27, 2025.
+- [Securing agentic reasoning: a survey of threats, defenses, and evaluation for AI agents](https://link.springer.com/article/10.1007/s10207-026-01359-2) — 2026-11-30
 
 ## PS-05 · Permitted data can still be wrong or no longer valid
 
@@ -113,6 +123,8 @@ An authorized agent acts on a stale policy, conflicting source or unsupported ex
 Incorrect routing, commitments or decisions that are difficult to explain or correct.
 
 ### Implementation and evidence
+
+NIST SP 800-53 Rev. 5 · SI-7 / SI-10 · [Mapping rationale](STANDARDS.md)
 
 - **Data and business-rule owners** — Define authoritative facts, validity windows and conflict handling. Source-to-decision mapping and data contract.
 - **Application and evaluation owners** — Retain provenance and hold consequential decisions when required facts cannot be verified. Stale, conflicting and missing-source scenarios.
@@ -136,6 +148,8 @@ Excessive payments, resource consumption or cumulative exposure beyond the origi
 
 ### Implementation and evidence
 
+NIST SP 800-53 Rev. 5 · SC-5 / SC-6 · [Mapping rationale](STANDARDS.md)
+
 - **Business and workflow owners** — Define the aggregate invariant, accounting scope and enforcement authority. Reviewed limit semantics and workflow identity.
 - **Transaction and platform owners** — Coordinate budget use atomically or with an equivalent reservation mechanism. Concurrent and cross-agent limit tests.
 
@@ -158,6 +172,8 @@ Service interruption, delayed obligations and uncontrolled emergency workarounds
 
 ### Implementation and evidence
 
+NIST SP 800-53 Rev. 5 · CP-2 / CP-4 / CP-10 · [Mapping rationale](STANDARDS.md)
+
 - **Business continuity and operations owners** — Declare permitted degraded behavior and fallback capacity by operation. Dependency map and continuity plan.
 - **Platform and assurance owners** — Exercise outages, policy rollout failures and controlled recovery. Observed continuity, containment and restoration evidence.
 
@@ -179,6 +195,8 @@ A model creates code, configuration or a tool definition and the same effective 
 Vulnerable releases, changed permissions, compromised dependencies or unreviewable production behavior.
 
 ### Implementation and evidence
+
+NIST SP 800-53 Rev. 5 · CM-3 / CM-5 · [Mapping rationale](STANDARDS.md)
 
 - **Engineering and release owners** — Define protected artifacts, provenance, dependency review and independent promotion authority. Build/release and capability-change contract.
 - **Security assurance and platform owners** — Verify consequential behavior and prevent production-policy edits by the generating runtime. Independent test results and denied unauthorized deployment evidence.
