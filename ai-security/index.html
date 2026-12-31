@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Security Field Guide</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#17263a;background:#f5f8fb}body{margin:0}main{max-width:1040px;margin:auto;padding:32px 20px}header{background:#102b42;color:white;padding:30px;border-radius:18px}h1{margin:0 0 12px}p{line-height:1.55}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.panel{background:white;padding:24px;border:1px solid #d6e0e8;border-radius:14px}label{display:block;font-weight:700;margin:12px 0 8px}input,select,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #65788b;width:100%;box-sizing:border-box}button{margin-top:14px;background:#0c5269;color:white;border:0;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e6a343}a{color:#075f81}ul{padding-left:20px}li{margin:8px 0}.step{display:inline-block;background:#e5f3f5;padding:10px;border-radius:10px;margin:5px 3px 5px 0}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+</style>
+<main><header><h1>AI Security Field Guide</h1><p>Choose a security problem, understand the business risk, implement controls, and verify the evidence. Human review governs every published change.</p></header>
+<section class="panel" aria-label="Lifecycle"><h2>From risk to verified controls</h2><div class="step">1. Describe use case</div><span aria-hidden="true">→</span><div class="step">2. Identify risk</div><span aria-hidden="true">→</span><div class="step">3. Implement controls</div><span aria-hidden="true">→</span><div class="step">4. Test and review</div><p>Twice-weekly research monitoring proposes updates for human approval; it never publishes automatically.</p></section>
+<div class="layout"><section class="panel"><h2>Find your starting point</h2><label for="usecase">Describe your use case</label><input id="usecase" maxlength="500" placeholder="Example: assistant reads patient records"><label for="risk">Primary concern</label><select id="risk"><option value="0">Delegated access and consent</option><option value="1">Prompt injection</option><option value="2">Tool permissions</option><option value="3">Sensitive data leakage</option><option value="4">Supply-chain trust</option><option value="5">Approval of consequential actions</option><option value="6">Audit and evaluation</option><option value="7">Stale security guidance</option></select><button id="show">Show recommended controls</button></section>
+<section class="panel" aria-live="polite"><h2 id="heading">PS-01 · Delegated access</h2><p id="impact">Risk: unauthorized access or transactions.</p><h3>Implementation controls</h3><ul id="controls"><li>Scoped, short-lived credentials</li><li>Resource-level authorization</li><li>Revocation and explicit write approval</li></ul><p id="validation"><strong>Verify:</strong> reject out-of-scope and revoked requests.</p></section></div>
+<section class="panel"><h2>Explore and validate</h2><p><a href="./PROBLEM_STATEMENTS.md">Eight problem statements</a> · <a href="./HOW_TO_USE.md">How to use</a> · <a href="./OVERVIEW.md">Version-controlled diagram</a></p><p><strong>Healthcare example:</strong> A user delegates patient-record access to an assistant. Every tool call must enforce patient identity, scope, expiry, and revocation; high-impact writes require approval.</p><p><strong>Scope:</strong> This is an educational guide and demonstration, not a production authorization service.</p></section></main>
+<script>
+const items=[
+["Delegated access","Unauthorized access or transaction",["Scoped short-lived credentials","Per-resource authorization","Consent, revocation and approved writes"],"Deny expired, revoked and wrong-patient requests."],
+["Prompt injection","Untrusted content redirects the agent",["Separate trusted instructions from retrieved text","Restrict tools by allowlist","Review tool outputs"],"Reject malicious instructions embedded in retrieved content."],
+["Tool permissions","Privilege escalation",["Deny-by-default policies","Least-privilege tool scopes","Server-side policy enforcement"],"Deny calls to unapproved tools."],
+["Sensitive data leakage","Privacy and contractual exposure",["Classify and minimize data","Redact sensitive outputs","Enforce tenant isolation"],"Reject cross-tenant and exfiltration attempts."],
+["Supply-chain trust","Compromised external dependencies",["Pin dependencies","Verify provenance","Restrict connector egress"],"Test untrusted connector inputs."],
+["Consequential actions","Unapproved or duplicate transactions",["Risk-tiered human approval","Idempotent writes","Bind approval to exact payload"],"Reject replayed approval and duplicate writes."],
+["Audit and evaluation","Inability to reconstruct incidents",["Structured traces","Versioned policies","Tamper-resistant audit records"],"Replay decisions from recorded evidence."],
+["Stale guidance","Emerging threats remain unmitigated",["Twice-weekly source checks","Deduplicate and map findings","Require review before publishing"],"Check duplicate, irrelevant and new findings."]
+];
+document.getElementById("show").addEventListener("click",()=>{
+const n=Number(document.getElementById("risk").value),i=items[n];
+document.getElementById("heading").textContent="PS-"+String(n+1).padStart(2,"0")+" · "+i[0];
+document.getElementById("impact").textContent="Risk: "+i[1]+".";
+document.getElementById("controls").replaceChildren(...i[2].map(s=>{const li=document.createElement("li");li.textContent=s;return li}));
+document.getElementById("validation").textContent="Verify: "+i[3];
+});
+</script></html>
