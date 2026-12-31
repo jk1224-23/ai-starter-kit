@@ -98,6 +98,12 @@ def collect(root, fetch):
             triage.pop(url,None)
         else:
             triage[url]=event
+    # Old feed entries may age out before their generic proposals can be rebuilt.
+    # Retain the original record, but never present stale advice as new evidence.
+    for url,row in pending.items():
+        if url not in batch and any(not p.get('excerpt') for p in row.get('proposals',[])):
+            history.setdefault(url,[]).append(row.copy())
+            row.update(proposals=[],review_status='verify-source',requires_source_check=True)
     decisions=json.loads((root/'decisions.json').read_text())
     for record in decisions:
         if record['decision'] not in ('KEEP','EVOLVE','ADD','HOLD') or not all(record.get(k) for k in ('reviewer','reason','date','evidence','fingerprint','url')):

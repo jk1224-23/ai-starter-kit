@@ -66,3 +66,23 @@ class Triage(unittest.TestCase):
         state.pop('triage')
         path.write_text(json.dumps(state))
         self.assertIn(URL,self.feed('novel issue')['triage'])
+
+    def test_aged_out_legacy_proposal_stays_visible(self):
+        self.feed('approval')
+        path=self.root/'research_state.json'
+        state=json.loads(path.read_text())
+        state['pending'][URL]['proposals']=[{'candidate':'legacy'}]
+        path.write_text(json.dumps(state))
+        result=collect(self.root,lambda u:b'<rss><item><title>Notice</title><link>https://example.org/2</link></item></rss>')
+        self.assertEqual(result['pending'][URL]['review_status'],'verify-source')
+        self.assertFalse(result['pending'][URL]['proposals'])
+        self.assertEqual(result['history'][URL][0]['proposals'][0]['candidate'],'legacy')
+
+    def test_journal_review_has_specific_case(self):
+        from proposals import REVIEWS
+        for url,(key,phrase,index,action) in REVIEWS.items():
+            result=collect(self.root,lambda u:(
+                f'<rss><item><title>{phrase}</title><link>{url}</link></item></rss>').encode())
+            row=result['pending'][url]['proposals'][0]
+            self.assertEqual(row['candidate'],action)
+            self.assertEqual(row['scenario'],f'{key}-V{index:02}')

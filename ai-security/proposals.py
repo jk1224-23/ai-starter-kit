@@ -24,20 +24,37 @@ VARIANTS = {
 }
 
 
+# Source-specific review suggestions, distinct from general keyword matches.
+REVIEWS = {
+    'https://link.springer.com/article/10.1007/s10207-026-01359-2':
+        ('PS-04','agentic reasoning',1,
+         'Compare the proposed tool, actual execution log and permitted task result after an untrusted note.'),
+    'https://link.springer.com/article/10.1007/s10207-026-01343-w':
+        ('PS-01','authorization assurance',10,
+         'Require target audit records for each alternate route alongside gateway decisions.'),
+}
+
+
 def propose(risks, rules, item, event):
     text = normalized_text(item['html'])
     result = []
     for risk, terms in zip(risks,rules,strict=True):
         match = re.search('|'.join(r'\b'+re.escape(t) for t in terms),text,re.I)
+        review = REVIEWS.get(event['url'])
+        curated = review and review[0] == risk['id'] and review[1] in text.lower()
+        if curated:
+            match = re.search(re.escape(review[1]),text,re.I)
         if not match:
             continue
         term = match.group().lower()
         key = risk['id']
         index, action = VARIANTS.get(term, CHANGES[key])
+        if curated:
+            index, action = review[2:]
         scenario = risk['validation_scenarios'][index-1]
         step = risk['implementation_steps'][-1 if index==2 else 0]
         result.append(dict(id=key, baseline=step['action'], candidate=action,
-            signal=term, excerpt=text[max(0,match.start()-60):match.end()+80],
+            basis='journal review' if curated else 'keyword', signal=term, excerpt=text[max(0,match.start()-60):match.end()+80],
             url=event['url'], fingerprint=event['fingerprint'], scenario=scenario['id'],
             setup=scenario['setup'], test=scenario['expected'],
             observe=scenario['observations_required']))
