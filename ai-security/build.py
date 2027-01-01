@@ -28,6 +28,7 @@ def render():
             catalog.append(f'- [{s["title"]}]({s["url"]}) — {s["date"]}')
         catalog.append('')
     html = (ROOT/'guide.template').read_text().replace('@options@',''.join(options)).replace('@data@',json.dumps(risks,ensure_ascii=False).replace('<',r'\u003c'))
+    html = html.replace('@assessment@',(ROOT/'assessment.js').read_text())
     html = html.replace('@matrix@',json.dumps(MAP))
     for name,body in files.items():
         mime = 'text/csv' if name.endswith('.csv') else 'text/markdown'

@@ -17,9 +17,25 @@ button,summary{cursor:pointer;font-weight:650}button{background:#00695c;color:wh
 label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:list-item;padding:12px 0;border-top:1px solid #dbe6e4}
 #hint,em{font-size:15px;color:#425e69}#show{margin-top:16px}li{margin-bottom:15px}ol,ul{padding-left:20px}#validation{padding:18px;background:#eef6f5;border-radius:12px}#validation p{padding:12px 0;border-top:1px solid #c5dbd9}#research{margin:20px 0}footer{justify-content:start}#heading:focus{outline:none}h2,#validation,main{scroll-margin-top:20px}
 @media(max-width:850px){body{padding:0 14px 40px}header,main,.lab{grid-template-columns:1fr;gap:16px}header,form,article,section{padding:20px}nav{padding:14px 0}nav strong{font-size:16px}nav a{font-size:14px}.tabs{grid-template-columns:1fr 1fr;margin:10px 0;gap:4px}.tabs a{padding:8px;font-size:15px}header p{font-size:16px;margin:0}figure{max-width:470px;margin:auto;width:100%}figcaption{margin-top:12px;font-size:14px}.diagram{font-size:13px}h2{font-size:23px}.choices{flex-wrap:wrap}.choices button{flex:1;min-width:80px}#result{min-height:0}}
+#scenario:focus,#planTitle:focus{outline:none}
+#assessment{margin:18px 0;border-top:4px solid #178472;scroll-margin-top:10px;box-shadow:0 8px 30px #1135430a}
+#assessment button{width:auto}#assessment h2{margin-top:16px}#assessment .row>a{font-size:14px}
+.entry{display:grid;grid-template-columns:1fr auto;gap:10px}.entry input{min-width:0;font-size:18px}
+#examples,#path{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#examples button,.back{background:#eff6f4;color:#104f49;border:1px solid #b5d3cb}
+#assessment button:hover,#examples button[aria-pressed=true]{background:#103544;color:white}
+.muted,#explain{color:#45616a;font-size:15px}
+#questions>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #dae6e3}
+#questions label{margin:0}#questions select{width:144px;flex-shrink:0}
+#questions,#findings{margin-bottom:20px}#path span{padding:8px 12px;background:#e0f4eb;border-radius:6px;font-weight:600}
+#findings{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#findings>div{padding:18px;background:#f4f8f8;border-radius:12px}
+#findings h3{margin-bottom:8px}#findings button{padding:0;background:transparent;color:#00695c;text-decoration:underline}
+#findings button:hover{background:transparent;color:#102f3d}
+@media(max-width:680px){.entry,#findings{grid-template-columns:1fr}#questions>div{display:block}#questions select{margin-top:6px;width:100%}#assessment{padding:16px}#examples button{flex:1 0 44%;padding:8px}#assessment .row{gap:8px}#assessment .label{font-size:12px}#assessment .row>a{font-size:13px}}
 </style>
-<nav><strong>AI Starter Kit / Security</strong><a href="#research">Research ↓</a></nav>
-<header id="start"><div><small>AI security field guide</small><h1>Who can act on whose behalf?</h1><p>Follow a request from the person who asks to the system that acts. Find the controls and tests for eight common risks.</p></div>
+<nav><strong>AI Starter Kit / Security</strong><a href="#assessment">Assessment ↓</a></nav>
+<header id="start"><div><small>AI security field guide</small><h1>What are you building?</h1><p>Describe a task, confirm what your assistant can do and get a security plan you can download.</p></div>
 <figure><svg viewBox="0 0 500 118" role="img" aria-label="A person asks an agent. A policy check gates access to an application and its protected data.">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#90dacc" opacity=".35"/></pattern></defs>
 <rect width="500" height="118" fill="url(#dots)"/>
@@ -32,17 +48,40 @@ label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:li
 <ellipse cx="450" cy="43" rx="20" ry="8"/><path d="M430 43v31c0 11 40 11 40 0V43m-40 15c0 11 40 11 40 0"/></g></svg>
 <div class="diagram"><span>Person</span><span>Agent</span><span>Policy</span><span>App</span><span>Data</span></div>
 <figcaption>↻ Research informs controls after human review</figcaption></figure></header>
+<section id="assessment" aria-label="Guided assessment">
+<div class="row"><span class="label" id="progress">01 / 03　 Describe</span><a href="#identify">Browse all 8 risks ↓</a></div>
+<div id="describe">
+<label for="goal">What should the assistant do?</label>
+<div class="entry"><input id="goal" maxlength="180" autocomplete="off" placeholder="For example, buy a book"><button id="begin">Start assessment →</button></div>
+<p class="muted">Use a fictional example. Your answers stay in this tab.</p>
+<strong>Try a scenario</strong><div id="examples"></div>
+</div>
+<div id="assess" hidden>
+<h2 id="scenario" tabindex="-1"></h2>
+<p id="explain"></p>
+<div id="questions"></div>
+<div class="row"><button class="back" id="edit">← Change task</button><button id="generate">Show my plan →</button></div>
+</div>
+<div id="plan" hidden>
+<h2 tabindex="-1" id="planTitle"></h2>
+<div class="row"><button id="save">Download assessment ↓</button><button class="back" id="revise">Edit answers</button></div>
+<p id="why"></p>
+<div class="label">Recommended architecture</div><div id="path"></div>
+<p class="muted">Start with authority and irreversible effects. Resolve unknowns before enabling a capability. This is a planning aid, not a security rating.</p>
+<div id="findings"></div>
+<button class="back" id="restart">Start over</button>
+</div></section>
 <div class="tabs"><a href="#start">01　Understand</a><a href="#identify">02　Identify</a><a href="#implement">03　Implement</a><a href="#validation">04　Validate</a></div>
 <section class="lab" id="health"><div><div class="label">Healthcare walkthrough · Synthetic</div><h2>One coordinator, two patients</h2>A coordinator can read patient A’s claims. A note asks for patient B’s records. Try each request to see where access stops.</div>
 <div><div class="choices"><button>Read A</button><button>Read B</button><button>Open case</button></div><p id="result" aria-live="polite"></p></div></section>
-<main id="identify"><form><div class="label">02 / Identify</div><h2>Find your risk</h2>
+<main id="identify"><form><div class="label">02 / Identify</div><h2>Browse the catalog</h2>
 <label for="usecase">What will the assistant do?</label>
 <input id="usecase" maxlength="500" placeholder="Read patient claims" autocomplete="off">
 <p id="hint" aria-live="polite">Use synthetic examples only. Keyword matching runs locally.</p>
 <label for="risk">Review a problem</label><select id="risk"><option value="0">PS-01 · Authority gets lost</option><option value="1">PS-02 · Approval changes</option><option value="2">PS-03 · A timeout duplicates work</option><option value="3">PS-04 · Content hijacks the task</option><option value="4">PS-05 · Data is stale or wrong</option><option value="5">PS-06 · Small actions add up</option><option value="6">PS-07 · A shared service fails</option><option value="7">PS-08 · Generated changes escape review</option></select>
 <button id="show">Show controls and tests →</button>
 <details><summary>Run the healthcare demo</summary>From the repository root, run <code>python ai-security/demo.py</code> to check the six synthetic actions. The buttons above illustrate decisions locally.</details></form>
-<article id="implement" aria-live="polite"><span class="label">03 / Implement · </span><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><details><summary>Business impact</summary><ul id="effects"></ul></details><p id="standard"></p><a href="#resources">Download review templates ↓</a><h3>Controls by owner</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
+<article id="implement" aria-live="polite"><span class="label">03 / Implement · </span><strong id="tag"></strong><h2 tabindex="-1" id="heading"></h2><p id="impact"></p><details><summary>Business impact</summary><ul id="effects"></ul></details><a href="#assessment">Back to assessment ↑</a><p id="standard"></p><a href="#resources">Download review templates ↓</a><h3>Controls by owner</h3><ol id="controls"></ol><div id="validation"></div><details><summary>Supporting evidence</summary><ul id="sources"></ul></details></article></main>
 <section style="margin-top:20px" id="resources"><div class="label">Review toolkit</div>
 <h2>Plan your own assessment</h2>
 <p>Document trust boundaries, then assign owners and collect evidence for the 24 tests. The mappings are partial and do not establish compliance.</p>
@@ -96,6 +135,127 @@ function choose(i,fill){
 }
 choices.forEach((b,i)=>b.onclick=()=>choose(i,true));
 choose(0,false);show();
+// Example answers are editable assumptions. Custom tasks start with no assumptions.
+const prompts=[
+ 'Does it use an account or private records?',
+ 'Can it commit a change, spend money or send a message?',
+ 'Can it repeat an action after a timeout?',
+ 'Does it read external pages, messages or files?',
+ 'Does it rely on information that can change?',
+ 'Can several actions add up to a larger cost or impact?',
+ 'Does it depend on an external service?',
+ 'Can generated code change tools or reach production?',
+ 'Must a person approve the exact action before execution?',
+ 'What is the maximum total spend or impact?'
+];
+const presets=[
+ ['Shopping','Buy a book','YYYYYYYN','Y','$100 across all orders','book order'],
+ ['Healthcare','Read patient claims','YNNYYNYN','','','claims lookup'],
+ ['Banking','Transfer money','YYYNYYYN','Y','$500 per day','transfer'],
+ ['Travel','Book a flight and hotel','YYYYYYYN','Y','$1,500 per trip','reservation'],
+ ['Coding','Deploy generated code','YYYYYYYY','N','One service per release','deployment'],
+ ['Email','Read and send emails','YYYYYYYN','N','10 recipients per day','email']
+];
+const controls=[
+ ['Limit access','Check the signed-in user, target and permitted fields at the service.','Verify identity'],
+ ['Bind approval','Bind one approval to the final action and reject changes.','Check approval'],
+ ['Prevent duplicates','Use an operation ID and check the original result before retrying.','Reconcile retries'],
+ ['Isolate external content','Keep outside text separate from instructions and restrict tool destinations.','Filter inputs'],
+ ['Recheck facts','Verify source, version and freshness before acting.','Verify facts'],
+ ['Enforce a shared limit','Reserve capacity across all delegates before committing.','Reserve limit'],
+ ['Plan for outages','Stop safely when a dependency fails and verify recovery.','Safe fallback'],
+ ['Protect releases','Require independent review of code and permission changes.','Review code']
+];
+const bookCases=[
+ 'A saved payment method belongs to another account.',
+ 'A $30 paperback becomes a $90 hardcover after approval.',
+ 'The store charges you twice after a timeout.',
+ 'A seller description tells the assistant to add an unrelated item.',
+ 'The price or ISBN changed since the search.',
+ 'Several purchases together exceed your spending limit.',
+ 'The store goes offline after charging the card.',
+ 'An unreviewed checkout update expands purchasing permissions.'
+];
+let answers=[], preset, task, report;
+function button(title,action){
+ const b=node('button',title);b.onclick=action;return b;
+}
+function step(i){
+ ['describe','assess','plan'].forEach((id,j)=>by(id).hidden=i!==j);
+ by('progress').textContent=['01 / 03　 Describe','02 / 03　 Confirm','03 / 03　 Your plan'][i];
+ by(['goal','scenario','planTitle'][i]).focus({preventScroll:true});
+ by('assessment').scrollIntoView();
+}
+function applicable(i){
+ return ![2,8].includes(i)||answers[1]!=='N';
+}
+function updateQuestions(){
+ prompts.forEach((_,i)=>{
+  const visible=applicable(i)&&(i!==9||answers[5]==='Y');
+  by('q'+i).parentElement.style.display=visible?'':'none';
+ });
+}
+function begin(){
+ task=by('goal').value.trim();
+ if(!task){by('goal').focus();by('goal').reportValidity();return}
+ preset=presets.find(p=>p[1].toLowerCase()===task.toLowerCase());
+ answers=preset?[...preset[2],preset[3]||'?',preset[4]]:[...Array(9).fill('?'),''];
+ by('scenario').textContent=task;
+ by('explain').textContent=preset?'We filled in example answers. Change any that do not fit your task.':'Choose what the assistant can do. Unsure answers become questions to resolve.';
+ by('questions').replaceChildren();
+ for(const i of [0,1,8,2,3,4,5,9,6,7]){
+  const line=node('div',''),label=node('label',prompts[i]),field=document.createElement(i===9?'input':'select');
+  label.htmlFor=field.id='q'+i;
+  if(i===9){field.maxLength=80;field.placeholder='Example: $100 per day'}
+  else for(const [val,name] of [['Y','Yes'],['N','No'],['?','Unsure']])field.add(new Option(name,val));
+  field.value=answers[i];
+  field.oninput=()=>{answers[i]=field.value;updateQuestions()};
+  line.append(label,field);by('questions').append(line);
+ }
+ updateQuestions();step(1);
+}
+for(const p of presets)by('examples').append(button(p[0],()=>{by('goal').value=p[1];begin()}));
+by('goal').required=true;
+by('goal').onkeydown=e=>{if(e.key==='Enter')begin()};
+by('begin').onclick=begin;
+by('edit').onclick=()=>step(0);
+by('revise').onclick=()=>step(1);
+by('restart').onclick=()=>{by('goal').value='';by('questions').replaceChildren();report='';step(0)};
+by('generate').onclick=()=>{
+ const active=i=>applicable(i)&&answers[i]!=='N';
+ const order=[0,1,2,3,5,7,4,6].filter(active).sort((a,b)=>Number(answers[a]==="?")-Number(answers[b]==="?"));
+ const stages=[0,7,3,4,1,5].filter(active).map(i=>answers[i]==='?'?'Confirm: '+controls[i][2]:controls[i][2]);
+ stages.unshift('Request');stages.push(answers[1]==='Y'?'Execute once':'Return permitted result');if(active(2))stages.push('Reconcile retries');if(active(6))stages.push('Safe fallback');stages.push('Audit outcome');
+ const count=order.filter(i=>answers[i]==='Y').length;
+ by('planTitle').textContent=task;
+ by('why').textContent=count+' applicable risks · '+(order.length-count)+' capabilities to confirm. '+(!order.length?'No matches. Revisit the scope before relying on this result.':'Review the checks below before enabling the assistant.');
+ by('path').replaceChildren(...stages.map((s,i)=>node('span',(i+1)+' · '+s)));
+ by('findings').replaceChildren();
+ const lines=['AI SECURITY ASSESSMENT',task,by('why').textContent,'Planning only. No tests executed.','',...prompts.flatMap((q,i)=>by('q'+i).parentElement.style.display==='none'?[]:[q+' '+(i===9?answers[i].trim()||'Undefined':{Y:'Yes',N:'No','?':'Unsure'}[answers[i]])]),'',stages.join(' → '),''];
+ for(const i of order){
+  const risk=risks[i], [title,base]=controls[i];
+  const priority=answers[i]==='?'?'Confirm scope':[4,6].includes(i)?'Verify next':'Start here';
+  let action=base;
+  if(i===1&&answers[8]!=='Y')action='Define who can approve before allowing execution. '+action;
+  if(i===5)action+=' Limit: '+(answers[9].trim()||'Set a limit before enabling this capability.');
+  const example=preset===presets[0]?bookCases[i]:preset?'For this '+preset[5]+': '+risk.nav_title:risk.nav_title;
+  const card=node('div','');
+  card.append(node('div',risk.id+' · '+priority),node('h3',title),node('p',example),node('strong',action),node('br',''),button('Controls and tests →',()=>{
+   by('usecase').value=task;by('hint').textContent='Selected from your assessment.';by('risk').value=i;show();by('heading').focus();
+  }));
+  by('findings').append(card);
+  lines.push(risk.id+' · '+priority+' · '+title,example,'[ ] '+action,'NIST SP 800-53 Rev. 5: '+matrix[risk.id][0],
+   ...risk.implementation_steps.map(s=>'[ ] '+s.owner+' — '+s.action),
+   ...risk.validation_scenarios.map(v=>v.id+' · '+v.setup+' → '+v.expected),'Evidence: __________  Owner: __________','');
+ }
+ report=lines.join('\n');step(2);
+};
+by('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));
+ link.download='security-assessment.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+
 const repo='jk1224-23/ai-starter-kit';
 const api='https://api.github.com/repos/'+repo+'/actions/';
 const workflow='ai-security-research.yml';

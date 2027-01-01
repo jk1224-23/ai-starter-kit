@@ -1,6 +1,14 @@
 # AI Security Field Guide — How to Use
 
-## Start here
+## Guided assessment
+
+Describe a fictional task or select Shopping, Healthcare, Banking, Travel, Coding or Email. Exact example names ignore case. Other descriptions start with all capabilities marked Unsure. The assessment uses your answers, without sending text to a model.
+
+Try **buy a book**. The shopping example assumes a $100 total limit, account access, external listings, changing prices, purchase approval, retries and store availability. Seven problems apply. Enable generated code changes to include PS-08. Disable consequential actions to hide approval and repeat-action questions. Limits appear only when cumulative impact is enabled.
+
+Authority, writes, duplicate effects, untrusted inputs, shared limits and generated changes are the first review group. Fact validity and outages follow. Confirm unknown capabilities before relying on the result. Download the plain-text checklist for owners and test targets. It contains your inputs. No assessment runs tools or verifies a real system.
+
+## Catalog walkthrough
 1. Describe the AI use case, data involved, agent permissions, and trust boundaries.
 2. Select the most relevant security problem statement from the eight-problem catalog in [the catalog](PROBLEM_STATEMENTS.md).
 3. Review the risk, business impact, controls, and implementation checklist.
