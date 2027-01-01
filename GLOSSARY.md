@@ -289,7 +289,7 @@ See the repos for deeper dives:
 
 - **Architecture decisions:** [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture)
 - **Implementation details:** [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation)
-- **Visual guide:** [agentlens](https://github.com/jk1224-23/agentlens)
+- **Visual guide:** [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer)
 
 ---
 

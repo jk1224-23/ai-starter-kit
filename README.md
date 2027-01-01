@@ -45,7 +45,7 @@ Start with the architecture, then run the implementation using its [local quicks
 
 The following repositories provide core and optional supporting resources:
 
-### 1. [agentlens](https://github.com/jk1224-23/agentlens) — Understand the patterns
+### 1. [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) — Understand the patterns
 Optional visual companion. Animated visual guide to 10 agent patterns and 19 core concepts. Built in D3.js — no framework, no build step, single HTML file.
 
 Best for: Understanding agent orchestration visually before reading the code.
@@ -105,7 +105,7 @@ Best for: Engineering teams, architects, and PMs standardizing how AI participat
 ## Recommended Learning Paths
 
 ### "I want to understand agent patterns first"
-1. [agentlens](https://github.com/jk1224-23/agentlens) — visual overview
+1. [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) — visual overview
 2. [ai-reference-architecture/04-agent-patterns/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/04-agent-patterns) — deep dive
 
 ### "I'm an architect designing a governed AI system"
@@ -128,7 +128,7 @@ Best for: Engineering teams, architects, and PMs standardizing how AI participat
 
 | Topic | Where |
 |-------|-------|
-| Agent patterns (visual) | agentlens |
+| Agent patterns (visual) | Agents, Layer by Layer |
 | Bounded autonomy | [ai-reference-architecture/04-agent-patterns/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/04-agent-patterns) |
 | HITL gates by risk tier | [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture/blob/main/04-agent-patterns/human-in-the-loop.md) |
 | Policy enforcement | [ai-reference-architecture/02-governance/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/02-governance) |

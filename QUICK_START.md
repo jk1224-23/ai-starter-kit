@@ -24,7 +24,7 @@ This platform shows you **how to build that.**
 
 ## The Platform: 4 Repos
 
-### 1. [agentlens](https://github.com/jk1224-23/agentlens) — Visual Guide
+### 1. [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) — Visual Guide
 **Time:** 15 minutes | **Best for:** Visual learners
 
 See 10 agent patterns and 19 concepts animated in your browser. No code, no build—just open `index.html` and explore.
@@ -78,11 +78,11 @@ Production patterns for integrating AI:
 
 ### "I have 15 minutes"
 1. Read this file (5 min)
-2. Browse [agentlens](https://github.com/jk1224-23/agentlens) (10 min)
+2. Browse [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) (10 min)
 
 ### "I have 1 hour"
 1. This file (5 min)
-2. [agentlens](https://github.com/jk1224-23/agentlens) (15 min)
+2. [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) (15 min)
 3. [ai-reference-architecture README](https://github.com/jk1224-23/ai-reference-architecture) (20 min)
 4. Skim one threat model section (20 min)
 
@@ -146,6 +146,6 @@ A: See [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ---
 
-**Ready?** Start with [agentlens](https://github.com/jk1224-23/agentlens) or jump straight to the repo that matches your role.
+**Ready?** Start with [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) or jump straight to the repo that matches your role.
 
 Good luck! 🚀
