@@ -46,7 +46,7 @@ Start with the architecture, then run the implementation using its [local quicks
 The following repositories provide core and optional supporting resources:
 
 ### 1. [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) — Understand the patterns
-Optional visual companion. Animated visual guide to 10 agent patterns and 19 core concepts. Built in D3.js — no framework, no build step, single HTML file.
+Optional visual companion. Explore nine guides and 147 lessons, with interactive examples and React + D3 illustrations. [Open the live guide](https://jk1224-23.github.io/agents-layer-by-layer/) — no installation or build step required.
 
 Best for: Understanding agent orchestration visually before reading the code.
 
