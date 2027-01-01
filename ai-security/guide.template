@@ -34,7 +34,7 @@ label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:li
 #findings button:hover{background:transparent;color:#102f3d}
 @media(max-width:680px){.entry,#findings{grid-template-columns:1fr}#questions>div{display:block}#questions select{margin-top:6px;width:100%}#assessment{padding:16px}#examples button{flex:1 0 44%;padding:8px}#assessment .row{gap:8px}#assessment .label{font-size:12px}#assessment .row>a{font-size:13px}}
 </style>
-<nav><strong>AI Starter Kit / Security</strong><a href="#assessment">Assessment ↓</a></nav>
+<nav><strong><a href="https://jk1224-23.github.io/ai-starter-kit/" aria-label="Back to AI Starter Kit homepage" style="display:inline-flex;align-items:center;min-height:44px">← AI Starter Kit</a> / Security</strong><a href="#assessment">Assessment ↓</a></nav>
 <header id="start"><div><small>AI security field guide</small><h1>What are you building?</h1><p>Describe a task, confirm what your assistant can do and get a security plan you can download.</p></div>
 <figure><svg viewBox="0 0 500 118" role="img" aria-label="A person asks an agent. A policy check gates access to an application and its protected data.">
 <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#90dacc" opacity=".35"/></pattern></defs>
