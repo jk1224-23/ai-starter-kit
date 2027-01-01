@@ -22,8 +22,8 @@ class ResearchConfigurationTests(unittest.TestCase):
         for number in range(1, 9):
             self.assertIn(f'PS-{number:02d}', catalog)
 
-    def test_usage_and_overview_diagrams(self):
-        for name in ('HOW_TO_USE.md', 'OVERVIEW.md'):
+    def test_usage_and_readme_diagrams(self):
+        for name in ('HOW_TO_USE.md', 'README.md'):
             self.assertIn('```mermaid', (ROOT / name).read_text())
 
 

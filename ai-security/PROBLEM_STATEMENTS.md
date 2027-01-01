@@ -1,6 +1,6 @@
 # Eight security problems
 
-Based on Field Guide 0.2.0 (12 December 2026). These IDs supersede the provisional PR categories. Source mappings are editorial. PASSED_SYNTHETIC records a local simulation only. See test_matrix.py and the latest PR workflow for execution evidence.
+Source mappings are editorial. PASSED_SYNTHETIC records a local simulation only. See test_matrix.py and the latest test workflow for execution evidence.
 
 ## PS-01 · The original permission can disappear between systems
 

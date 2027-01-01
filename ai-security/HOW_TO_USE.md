@@ -28,12 +28,13 @@ flowchart TD
 ## Healthcare example: user-delegated access
 Document user identity, explicit consent, authorized scope, token lifetime, resource-level checks, audit trail, revocation, and human approval for high-impact actions. Include tests for expired delegation, cross-user access, missing scope, prompt injection, and replay. Run the [synthetic walkthrough](README.md#ps-01-walkthrough) to check both tools.
 
-## Twice-weekly evidence review — MVP acceptance criteria
-- Run a source review at least twice per week covering OWASP, NIST, Microsoft, major consultancies, and relevant peer-reviewed research.
-- Capture source URL, title, publication date, retrieval date, affected problem statements, confidence, and reviewer decision.
-- Deduplicate findings; reject irrelevant or unsupported claims.
-- Propose changes as reviewable diffs; do not automatically publish.
-- Test a new risk, an updated mitigation, an irrelevant finding, a duplicate, and source traceability.
-- Keep an auditable change history and require approval before merge or deployment.
+## Research review
 
-See the [operator instructions](OVERVIEW.md) for review decisions and failure recovery.
+GitHub Actions checks ten sources on Tuesdays and Fridays at 13:00 UTC. [Open the run history](https://github.com/jk1224-23/ai-starter-kit/actions/workflows/ai-security-research.yml). The guide displays the latest successful main-branch totals or a dated fallback.
+
+1. Download the research artifact. Check source coverage and errors in research_review.json. Failed reads preserve prior fingerprints. Compare actual content before treating a changed fingerprint as new evidence.
+2. Inspect mapped proposals and unmapped items. Confirm the original publication, date, article type and any corrections. Treat keywords as leads and preprints as preliminary evidence.
+3. Record the URL, fingerprint, reviewer, date, decision, reason and evidence in decisions.json. KEEP retains existing guidance. HOLD keeps an item open. EVOLVE and ADD also require change, expected_observation and test_result.
+4. Include the catalog change and test evidence for independent review. Regenerate the guide with build.py. The collector never publishes guidance automatically.
+
+The cache is best effort. Git preserves editorial decisions across cache resets. A new fingerprint requires a new review.

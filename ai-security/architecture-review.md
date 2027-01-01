@@ -9,7 +9,7 @@ Copy this file per workflow. Replace bracketed fields and adapt the diagram. Use
 | Risk IDs and boundaries | [PS IDs, tenant, region, data class] |
 | Accountable owner and independent reviewer | [roles and names] |
 | Review date and next trigger | [date, change or incident] |
-| State | Draft |
+| Decision | [outcome and date] |
 
 ## Request and trust boundaries
 

@@ -41,7 +41,7 @@ class LandingTests(unittest.TestCase):
         self.assertNotRegex(self.html, r'<script[^>]+src=')
 
     def test_reference_links_exist(self):
-        for name in ('PROBLEM_STATEMENTS.md', 'HOW_TO_USE.md', 'OVERVIEW.md'):
+        for name in ('PROBLEM_STATEMENTS.md', 'HOW_TO_USE.md', 'README.md'):
             self.assertTrue((ROOT / name).is_file())
 
 

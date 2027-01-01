@@ -13,7 +13,7 @@ def render():
     files = resources(risks)
     files['architecture-review.md'] = (ROOT/'architecture-review.md').read_text()
     options = []
-    catalog = ['# Eight security problems', '', 'Based on Field Guide 0.2.0 (12 December 2026). These IDs supersede the provisional PR categories. Source mappings are editorial. PASSED_SYNTHETIC records a local simulation only. See test_matrix.py and the latest PR workflow for execution evidence.', '']
+    catalog = ['# Eight security problems', '', 'Source mappings are editorial. PASSED_SYNTHETIC records a local simulation only. See test_matrix.py and the latest test workflow for execution evidence.', '']
     for i, p in enumerate(risks):
         options.append(f'<option value="{i}">{p["id"]} · {escape(p["nav_title"])}</option>')
         catalog.extend([f'## {p["id"]} · {p["title"]}', '', p['problem_statement'], '', *p['business_effect'], '', '### Implementation and evidence', ''])

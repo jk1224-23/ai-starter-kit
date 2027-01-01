@@ -50,12 +50,12 @@ label,summary{display:block;font-weight:650;margin:12px 0 6px}summary{display:li
 <a download="control-register.csv" href="@control-register.csv@">Control register ↓ CSV</a>
 <a download="STANDARDS.md" href="@STANDARDS.md@">Standards crosswalk ↓ MD</a></div></section>
 <section id="research"><div class="label" id="stamp">Offline snapshot · 31 Dec 2026</div><h2>How the guide stays current</h2>
-<div class="row" id="figures" aria-live="polite"><strong>10 sources checked</strong><strong>139 items scanned</strong><strong>112 proposed changes</strong><strong>67 awaiting review</strong></div>
-<p>All sources responded. Reviewers check evidence and tests before changing guidance. The Tuesday and Friday schedule starts on the default branch.</p>
+<div class="row" id="figures" aria-live="polite"><strong>10 sources checked</strong><strong>139 items scanned</strong><strong>52 proposed changes</strong><strong>28 awaiting review</strong></div>
+<p>All sources responded. Reviewers check evidence and tests before changing guidance. Research runs Tuesdays and Fridays at 13:00 UTC.</p>
 <details><summary>Sources and proposed tests</summary>Microsoft Security, OWASP feed, Cloudflare AI, arXiv, International Journal of Information Security, NIST, OWASP Top 10, AgentDojo, BCG and OWASP Builder Guide.
 <ul><li>PS-01 · Compare gateway decisions with target audit records on alternate routes.</li><li>PS-04 · Compare the requested tool with actual actions after an untrusted note.</li></ul></details>
 <a id="run" href="https://github.com/jk1224-23/ai-starter-kit/actions/workflows/ai-security-research.yml">Check latest workflow runs ↗</a></section>
-<footer><a href="./HOW_TO_USE.md">Instructions</a><a href="./PROBLEM_STATEMENTS.md">Full catalog</a><a href="./OVERVIEW.md">Review loop</a></footer>
+<footer><a href="https://github.com/jk1224-23/ai-starter-kit/blob/main/ai-security/HOW_TO_USE.md">Instructions</a><a href="https://github.com/jk1224-23/ai-starter-kit/blob/main/ai-security/PROBLEM_STATEMENTS.md">Full catalog</a></footer>
 <script>
 const matrix=@matrix@;
 const risks=@data@;
@@ -99,7 +99,7 @@ choose(0,false);show();
 const repo='jk1224-23/ai-starter-kit';
 const api='https://api.github.com/repos/'+repo+'/actions/';
 const workflow='ai-security-research.yml';
-const storageKey='ai-security-research-v1';
+const storageKey='ai-security-main-v1';
 let last, refreshing=false;
 function display(snapshot,mode){
  if(!snapshot || !Number.isSafeInteger(snapshot.id) ||
@@ -126,9 +126,7 @@ async function refresh(){
   const data=await readActions('workflows/'+workflow+'/runs?status=success&per_page=30');
   const eligible=data.workflow_runs.filter(r=>r.conclusion==='success'&&r.status==='completed'&&
    r.head_repository?.full_name===repo&&r.path==='.github/workflows/'+workflow);
-  // Use the draft preview only until this workflow runs successfully on main.
-  const run=eligible.find(r=>r.head_branch==='main'&&['schedule','workflow_dispatch'].includes(r.event))||
-   eligible.find(r=>r.head_branch==='feature/ai-security-mvp'&&r.event==='pull_request');
+  const run=eligible.find(r=>r.head_branch==='main'&&['schedule','workflow_dispatch'].includes(r.event));
   if(!run||!Number.isSafeInteger(run.id))throw Error('No completed review');
   const jobs=await readActions('runs/'+run.id+'/jobs');
   const match=jobs.jobs.find(j=>j.conclusion==='success'&&j.name.startsWith('Research totals v1 / '))?.name.match(/^Research totals v1 \/ (\d+)\/(\d+)\/(\d+)\/(\d+)$/);

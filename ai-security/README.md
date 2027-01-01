@@ -2,7 +2,7 @@
 
 **Start with one decision your assistant can make.** For example, a coordinator can see patient A’s claims. Should an assistant using a more powerful service account also see patient B’s claims? Start with PS-01 and test both requests.
 
-[How to use the guide](HOW_TO_USE.md) · [Eight problems](PROBLEM_STATEMENTS.md) · [Research loop](OVERVIEW.md)
+[How to use the guide](HOW_TO_USE.md) · [Eight problems](PROBLEM_STATEMENTS.md) · [Research loop](HOW_TO_USE.md#research-review)
 
 Open [index.html](index.html) locally in a browser. GitHub shows its source. Enter a synthetic description, choose a suggested problem, then select **Show controls and tests**. The guide works offline. The research panel checks public GitHub Actions metadata on load, when returning to the tab and every ten minutes while visible. It sends no scenario inputs. Cached figures or the bundled dated snapshot remain available offline. Keyword matches are prompts for review and may miss related problems.
 
@@ -29,7 +29,7 @@ python ai-security/review_research.py
 python -m json.tool ai-security/workflow_status.json
 ```
 
-The first two commands are offline. The third contacts external publishers. The last reads the latest local collection result without starting work. The PR workflow runs browser verification separately. After editing catalog.json run `python ai-security/build.py` and inspect both generated files.
+The first two commands are offline. The third contacts external publishers. The last reads the latest local collection result without starting work. The test workflow runs browser verification separately. After editing catalog.json run `python ai-security/build.py` and inspect both generated files.
 
 ## PS-01 walkthrough
 
@@ -49,7 +49,7 @@ The example assumes trusted time and a single process. Duplicate detection uses 
 ## Run the 24 healthcare simulations
 
 From the repository root run `python -m unittest discover -s ai-security -p 'test_matrix.py' -v`.
-Each test name matches a catalog ID. One additional check compares the test inventory with the catalog. The PR test log is the current run record. Catalog labels describe the last local validation and require a fresh passing run before release.
+Each test name matches a catalog ID. One additional check compares the test inventory with the catalog. The test log is the current run record. Catalog labels describe the last local validation and require a fresh passing run before release.
 
 The lab models claims access, case creation, fact verification, referral limits and policy releases with synthetic identities and in-memory state. Its threads share a single process. A simulated clock, service failure or rollback does not verify a real integration. The tool engine checks approvals under a process-local lock. The lab adds separate controls for delivery, fallback and reconciliation. Production control evidence remains uncollected.
 
@@ -60,12 +60,3 @@ The lab models claims access, case creation, fact verification, referral limits 
 3. Import the [control register](control-register.csv) as UTF-8 CSV. Replace suggested owners, identify the environment, record Pass, Fail or Not applicable and attach evidence. Explain exclusions and obtain independent review before closing a finding. Production results start unassessed.
 
 The offline guide includes all three downloads under Review toolkit. Edit mappings in standards.py and regenerate the guide with build.py.
-
-## Editorial screening · 31 December 2026
-
-[Review input](https://github.com/jk1224-23/ai-starter-kit/actions/runs/53056819179) and [version-specific ledger](decisions.json). Of 67 pending items, 37 retained existing guidance, 28 were held and two informed draft changes. Of 73 unmapped records, 59 retained the baseline and 14 were held. This automated screening uses discovery metadata except for the two publisher abstracts. KEEP closes this version without changing guidance. HOLD flags a question for a human reviewer. None of these entries represents human sign-off.
-
-- [Authorization assurance](https://link.springer.com/article/10.1007/s10207-026-01343-w) informed PS-01 step 6. Compare gateway decisions with target records and released fields across alternate routes.
-- [Securing agentic reasoning](https://link.springer.com/article/10.1007/s10207-026-01359-2) informed PS-04 step 2. Record the tool proposal, execution and permitted task outcome separately.
-
-These additions specify evidence to collect. Synthetic tests cover example outcomes only. The PR reviewer must check the draft and remaining holds before accepting the guidance.

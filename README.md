@@ -155,18 +155,6 @@ This platform does not cover:
 
 ---
 
-## Status
-
-| Repo | Status |
-|------|--------|
-| agentlens | ✅ Live |
-| ai-reference-architecture | Architecture baseline |
-| ai-reference-implementation | Local reference MVP |
-| js-reference-architecture | ✅ Live |
-| ai-sdlc-reference | ✅ Live |
-
----
-
 ## Contributing
 
 All repos are open for issues and discussions. If you find a pattern missing, a diagram unclear, or a pitfall not documented — open an issue in the relevant repo.
