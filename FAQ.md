@@ -152,7 +152,7 @@ Use the **SLOs** in ai-reference-implementation:
 
 ### "Where do I start?"
 Depends on your role:
-- **Visual learner:** [agentlens](https://github.com/jk1224-23/agentlens)
+- **Visual learner:** [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer)
 - **Architect:** [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture)
 - **Engineer:** [ai-reference-implementation](https://github.com/jk1224-23/ai-reference-implementation)
 - **Backend engineer:** [js-reference-architecture](https://github.com/jk1224-23/js-reference-architecture)
