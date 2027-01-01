@@ -27,7 +27,7 @@ This platform shows you **how to build that.**
 ### 1. [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer) — Visual Guide
 **Time:** 15 minutes | **Best for:** Visual learners
 
-See 10 agent patterns and 19 concepts animated in your browser. No code, no build—just open `index.html` and explore.
+Explore nine guides and 147 lessons, beginning with the ten orchestration patterns. [Open the live guide](https://jk1224-23.github.io/agents-layer-by-layer/) in your browser; no installation or build step required.
 
 👉 **Start here if:** You like learning visually.
 
