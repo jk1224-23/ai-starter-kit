@@ -1,0 +1,68 @@
+name: AI Security Research Review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ai-security-research.yml'
+      - 'ai-security/collect.py'
+      - 'ai-security/research_figures.py'
+      - 'ai-security/research_sources.json'
+      - 'ai-security/review_research.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 2,5'
+permissions:
+  contents: read
+concurrency:
+  group: ai-security-research-${{ github.event.pull_request.number || 'scheduled' }}
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    outputs:
+      figures: ${{ steps.snapshot.outputs.figures }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Restore previous source fingerprints
+        uses: actions/cache/restore@v5
+        with:
+          path: ai-security/research_state.json
+          key: ai-security-articles-v2-${{ github.event.pull_request.number || 'scheduled' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ai-security-articles-v2-${{ github.event.pull_request.number || 'scheduled' }}-
+      - name: Run configuration tests
+        run: python -m unittest discover -s ai-security -p 'test_*.py' -v
+      - name: Check research sources
+        run: python ai-security/review_research.py
+      - name: Calculate landing page figures
+        id: snapshot
+        run: python ai-security/research_figures.py >> "$GITHUB_OUTPUT"
+      - name: Save source fingerprints for next review
+        if: always() && hashFiles('ai-security/research_state.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: ai-security/research_state.json
+          key: ai-security-articles-v2-${{ github.event.pull_request.number || 'scheduled' }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ai-security-review
+          path: |
+            ai-security/workflow_status.json
+            ai-security/research_review.json
+            ai-security/research_state.json
+          if-no-files-found: error
+  snapshot:
+    needs: review
+    runs-on: ubuntu-latest
+    name: Research totals v1 / ${{ needs.review.outputs.figures }}
+    steps:
+      - name: Record verified counts
+        run: echo 'Sources / items / proposals / pending = ${{ needs.review.outputs.figures }}' >> "$GITHUB_STEP_SUMMARY"

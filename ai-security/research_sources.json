@@ -1,0 +1,68 @@
+{
+  "review_days": [
+    "Tuesday",
+    "Friday"
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Security",
+      "url": "https://www.microsoft.com/en-us/security/blog/feed/"
+    },
+    {
+      "name": "OWASP",
+      "url": "https://genai.owasp.org/feed/"
+    },
+    {
+      "name": "arXiv preprints",
+      "url": "https://rss.arxiv.org/rss/cs.CR"
+    },
+    {
+      "name": "NIST",
+      "url": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
+      "title": "Software and AI Agent Identity and Authorization (initial public draft)",
+      "marker": "agent identity",
+      "date": "2026-02-05"
+    },
+    {
+      "name": "OWASP Top 10",
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "title": "OWASP Top 10 for Agentic Applications for 2026",
+      "date": "December 9, 2025, on the resource page; the edition is labeled 2026.",
+      "marker": "OWASP"
+    },
+    {
+      "name": "AgentDojo",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "date": "First submitted June 19, 2024; version 3 dated November 24, 2024.",
+      "marker": "AgentDojo:"
+    },
+    {
+      "name": "BCG",
+      "title": "Agentic AI Is Rewriting the Rules of Data Risk Management",
+      "date": "June 8, 2026.",
+      "url": "https://www.bcg.com/publications/2026/managing-data-risk-in-the-age-of-agentic-ai",
+      "marker": "Agentic AI Is Rewriting the Rules",
+      "manual_reference": {
+        "checked": "2026-12-31",
+        "problem": "PS-05",
+        "review_prompt": "Validate provenance and freshness before an agent acts on data."
+      }
+    },
+    {
+      "name": "Cloudflare AI",
+      "url": "https://blog.cloudflare.com/tag/ai/rss/"
+    },
+    {
+      "name": "OWASP Builder Guide",
+      "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2/",
+      "title": "Securing Agentic Applications V2",
+      "marker": "Securing Agentic Applications",
+      "date": "2026-11-10"
+    },
+    {
+      "name": "International Journal of Information Security",
+      "url": "https://link.springer.com/search.rss?facet-journal-id=10207"
+    }
+  ]
+}

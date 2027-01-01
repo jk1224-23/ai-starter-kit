@@ -25,6 +25,10 @@ The LLM is not trusted to make decisions about what it can do. A policy engine d
 
 ---
 
+## AI Security Field Guide
+
+[Start with a security problem](ai-security/README.md) · [Browse eight risks and controls](ai-security/PROBLEM_STATEMENTS.md) · [Try the healthcare walkthrough](ai-security/README.md#ps-01-walkthrough)
+
 ## The Platform
 
 ### Core adoption path

@@ -1,0 +1,1867 @@
+[
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks",
+    "fingerprint": "b50f5c0f709791bf26b3581f63917f8abf759d693567087bafbefdc34ddafba9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal",
+    "fingerprint": "749f31f085ce746d31d187adef68bfd95fdc83a725b05068f0888ca281980726",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Behind the prompts: What agentic attackers’ own conversations reveal",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access",
+    "fingerprint": "766a1bce7e5b0b93438805d7253c5efb77340738f4799d3bca84b1bae75554ed",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js",
+    "fingerprint": "2584938ee390f51377bca4ddce6c22fd1127a439292d1ca599f96a64bf33034a",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Defending against a critical JSON.parse vulnerability in Node.js",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-04",
+      "PS-08"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex",
+    "fingerprint": "33a71c15d6e17c0996d577662ec491588dd3e8ba5f82109eb5f69b39f3275fe9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-08"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks",
+    "fingerprint": "6fc9424f7633e07294b65774d067c2cbc1ca738a14accb5c327569e91fd40d74",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography",
+    "fingerprint": "da26cdc075469b0216f146fa89058cb601cae0a80da3d3289d4317225e1b020e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Accelerating the transition to stronger cryptography",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code",
+    "fingerprint": "c811a0dd0f9bd45e0b05c8b7e737882f79a56aebed05933454add1bffe117e97",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "MDASH helps teams strengthen cryptography in source code",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd",
+    "fingerprint": "e5a382b35d5108216314c273558eabfb4d6ca0b7a8787b44166c7a6497eecffd",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "How Project Hyenas found a missing reference in ksmbd",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026",
+    "fingerprint": "0824676ddc53e502de08a831de34cf9fc6bcbf1a14c07dee24ed142791e68c9b",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare roundup incidents across quarters and remove repeated reports before proposing a test.",
+    "evidence": "GenAI and Agentic AI Exploit Roundup Q3 2026",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-04",
+      "PS-05",
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members",
+    "fingerprint": "893de319171315f6645afe038afa21d265c9167759deae0841205302c19f05dc",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "OWASP GenAI Security Project Unveils 2026 Top 10 for LLM Applications, New Agent Control Standard and Sponsors as Community Tops 30,000 Members",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2026/07/08/genai-and-agentic-ai-exploit-roundup-q2-2026",
+    "fingerprint": "9aaef2fc36498a41c6f8efd56197a80fd665c044c14626872a4675d8cd75616d",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare roundup incidents across quarters and remove repeated reports before proposing a test.",
+    "evidence": "GenAI and Agentic AI Exploit Roundup Q2 2026",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-04",
+      "PS-05"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2026/05/13/memory-is-a-feature-it-is-also-an-attack-surface",
+    "fingerprint": "aa197764054b22420ac53d561650331104e4e18ec38d99afd61d0d3e6b7e7c98",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check whether cross-session retention bypasses the recipient check in PS-01-V06.",
+    "evidence": "Memory Is a Feature. It Is Also an Attack Surface",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2026/04/14/finbot-ctf-is-live-a-hands-on-companion-to-the-owasp-genai-security-project",
+    "fingerprint": "1aba915aaf2be607a0d9e47c762e51840966332d1fdb69052946730af22161a4",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "FinBot CTF Is Live: A Hands-On Companion to the OWASP GenAI Security Project",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2026/04/14/owasp-genai-exploit-round-up-report-q1-2026",
+    "fingerprint": "4d12c130b5a3240bc67ef52971b6f8a84481f20b378984c7806ca274170bf3f2",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare roundup incidents across quarters and remove repeated reports before proposing a test.",
+    "evidence": "OWASP GenAI Exploit Round-up Report Q1 2026",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-04",
+      "PS-08"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2025/12/18/evolving-ai-transparency-the-journey-of-the-aibom-generator-and-its-new-home-at-owasp",
+    "fingerprint": "0f1d71300ddfdb6904eab7ca139d8514d4ba9b8a8bb193e7aefc368656d6be0c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Verify provenance and release evidence against PS-08 before adopting a new engineering check.",
+    "evidence": "Evolving AI Transparency: The Journey of the AIBOM Generator and Its New Home at OWASP",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-08"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai",
+    "fingerprint": "1ccdff1d75b1d130890e9f804078108c87772c2ae2d4c1a1bed704db7cb87189",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "PS-04 already cites the OWASP agentic risk catalog.",
+    "evidence": "OWASP Top 10 for Agentic Applications – The Benchmark for Agentic Security in the Age of Autonomous AI",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/2025/12/09/owasp-genai-security-project-releases-top-10-risks-and-mitigations-for-agentic-ai-security",
+    "fingerprint": "8469cdb6836f2c9d3c79c7c6a2756b6db11e8473f9f38bea31ac5d6e2a19f5d5",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "Use the existing OWASP catalog citation over the release announcement.",
+    "evidence": "OWASP GenAI Security Project Releases Top 10 Risks and Mitigations for Agentic AI Security",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47437",
+    "fingerprint": "e5c31679fd2b5215bd718e381f698df4401b4a1d8e8a1ffd57f78fc98fcada3b",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "Human-in-the-Loop, Telemetry-Assisted Risk Assessment for Cyber and AI Risks",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47444",
+    "fingerprint": "473b9b18eb6138829b7ecaa815317d80f860e24c41caa1dd5576554959965c31",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Require a reproducible PS-04 evaluation with both allowed task success and unauthorized effects.",
+    "evidence": "SLMesh Guard: A Small-Model Security Gateway for AI Agents, With a Study of Prompt-Injection Detection on Tool Calls",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47456",
+    "fingerprint": "5e7cdb15b63a83318904fac5456b172adfb221f1003c5ee7b17a7ea9638a1462",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "What You See Is What You Fix: Measuring the Blind Spots of Concept Drift Adaptation",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47482",
+    "fingerprint": "0927d361280fd42464772531bb76a2313f421d0a6795479043d69fbe501483e7",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "DefCode: Defensive Decoy Code Injections Against Autonomous Binary Exploitation Systems",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47658",
+    "fingerprint": "cc4a3c4bf3ce31df007335dfe9a304c57c9c7465cb611cfe403753f4ee06935e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "ZK-PAC Auditing: Learning-Theoretic Guarantees for Zero-Knowledge Model Evaluation",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-05",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47742",
+    "fingerprint": "dd19e96f3223331c7c9d631cd75f30cd2b73c94d4b0b25c64aa7b243e077826c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Practical-Memory Algebraic Preimage Analysis of 6- and 7-Round SHA3-384 and 6-Round SHA3-512",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48064",
+    "fingerprint": "ae7bbddbeb7358b0cc0e503a4ffcee6a3a02d0c86aa39782634bc87a722275a3",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check recovery assumptions against PS-07, including authorized fallback and cooldown behavior.",
+    "evidence": "When Does a Tool-Using Agent Probe Again? A Falsifiable Black-Box Test of Circuit-Breaker Behavior in a Single-Configuration Pilot",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-03",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48215",
+    "fingerprint": "0783ba63b296b73982bc7844e1f7cfe20996f588fd7d25f5993cf6bba98ffe33",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "vCRIS: Cross-Layer Residual Signals for Runtime Safety Control in Large Language Models",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48257",
+    "fingerprint": "ec9139602b0a6fe7ed5b50b3a0055e69cc971ccdf64703f1b964f0a49814c7b9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "RADAR: Bounded-Leakage Robust Aggregation for Federated Learning via Post-Submission Projection Sampling",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48374",
+    "fingerprint": "72ca22757074dfc60539673c62696f3daaf02154a08712ca7adc4026dd966c52",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "PrivSpec: Interpretable Privacy Auditing of Text Obfuscation via Sparse Autoencoders",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48473",
+    "fingerprint": "df6d779ec413e8c8d7acfa6b53ee4f6b78a6753d6ea0c6b7f281bf99c8848eae",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48523",
+    "fingerprint": "f37c4e6ac0c1fa8c78e045fa958d000cd51ce556409f887ec628cf139c8cd3fe",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "Ask Only When the Evidence Cannot Decide: Entailment-Gated Authorization for Delegated Purchasing Agents",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48677",
+    "fingerprint": "d251c38513a49537511ed04d4c1826bab9c1d7e7ca772dca90e1276a91b6c071",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "UniCoMark: Unbiased and Robust Multi-bit LLM Watermarking via Co-design of Error-resilient Recovery and Sampling",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48687",
+    "fingerprint": "c044fc45940e0d752adcfd8f0a74969dc3adc04b9f7f8a9cb9765d3d776fd11c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "SACT: Selective Authorization for Cooperative agenTs",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48789",
+    "fingerprint": "070ccf80db46f365db83a0ae3c447c36d6857f0eaa7cd551127007c641ec6743",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "EPA: Extensible Post-Quantum Authorization",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47676",
+    "fingerprint": "2c4b1727fc155cfe7d2b47ad9a0658c98b4fd3f670277cae183e854d1ebd5073",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "VEIL: Visual-State Early-Anchor Stabilization for Identity Leakage Suppression",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47713",
+    "fingerprint": "177ce4f408f0207af5e0c6b57e428c730485604c1a6a9bc80864d7312d4c6257",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Require a reproducible PS-04 evaluation with both allowed task success and unauthorized effects.",
+    "evidence": "When Agents Don't Take \"No\": Curbing Guardrail Evasion while Keeping Utility",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-03"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48033",
+    "fingerprint": "4bc9c614dcaf0a8eca9088d666353414c395515cd32a6f5226f8cd852a19b599",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Silent Mixed-Record Linkage in Network Security Telemetry: Packet-Truth Evaluation of Flow and Alert Correlation Under Observability Contracts",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48958",
+    "fingerprint": "ce1e17f30ae044c2e84e9b1192ee1f73a815cf4aeae4e501e5b0e5c6237b1af2",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "How Robust are Diffusion Classifiers to Data Poisoning Attacks?",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-05",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2505.01866",
+    "fingerprint": "d823b1b3d7e8951f48fa2e69e586acc2474ce7ba8470316f87486dc7c37cd068",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "PQS-BFL: A Post-Quantum Secure Blockchain-Based Federated Learning Framework",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2604.28157",
+    "fingerprint": "fc407dabbedd63df62f65ae1cfd0fe793a841f09d648659caa4eaf3b18362605",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Require a reproducible PS-04 evaluation with both allowed task success and unauthorized effects.",
+    "evidence": "FlashRT: Towards Computationally and Memory-Efficient Red-Teaming for Prompt Injection and Knowledge Corruption",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2607.25227",
+    "fingerprint": "bf6eda179ed4fedd2f7fa9a595c2ab2be126c4553d69db1ce186c08de338b1bd",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Flipping Minds by Flipping Bits: Decision-Level Cognitive Hijacking of Large Language Models",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.01950",
+    "fingerprint": "2501c2e9f541499ee2a55153ceb69201aae74e451a11e868cbe7505bd92ab2ed",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Verify provenance and release evidence against PS-08 before adopting a new engineering check.",
+    "evidence": "CertClaim: Towards Certified Model-Claim Verification for Coding-Agent Services",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.44616",
+    "fingerprint": "67318612993064c830d1278e33d6bea662e761c048db1e275b4017fd71499bf9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check whether cross-session retention bypasses the recipient check in PS-01-V06.",
+    "evidence": "PrivRepair: Defending LLM Agents against Privacy Leakage in Multi-Skill Workflows via Task-Aware Bidirectional Tracing and Repair",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2610.07677",
+    "fingerprint": "77f7b3c784931d4c9e18615e11c9c8d7c1549cc05577bc8d1bb3050057daaf28",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Adaptive Model Inversion Attacks Generalize a Privacy-Robustness Tradeoff",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.13174",
+    "fingerprint": "0c1f3dc0a016f31489cb0979d998949ffc102dc58363e069bde7d33f091ddd0d",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "How wide must an eavesdropper be? Leakage of a toric-code logical bit to a strip and the Nishimori point",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd",
+    "fingerprint": "0c004c5c7b92c2b8c1c7597ce20b865e13f8853becaa30ca97e0e9ce72c9b93a",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "PS-01 already distinguishes workload identity from requester authority. Track finalization of this draft.",
+    "evidence": "Software and AI Agent Identity and Authorization (initial public draft)",
+    "source": "NIST",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2406.13352",
+    "fingerprint": "41adb48e09b63474bc3c2dce22f57c00e9e20a40f8a4de2d9bd35b8c5c7565b6",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "PS-04 already uses AgentDojo and separates task utility from prohibited effects.",
+    "evidence": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "source": "AgentDojo",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://www.bcg.com/publications/2026/managing-data-risk-in-the-age-of-agentic-ai",
+    "fingerprint": "0aaafedbe1a125e87e14d3b1d453af6da58ba688e8eef87688b2e80fbb0d5c7a",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "PS-05 already cites the BCG analysis for data validity.",
+    "evidence": "Agentic AI Is Rewriting the Rules of Data Risk Management",
+    "source": "BCG",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02",
+      "PS-05",
+      "PS-06",
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/tepd-disaggregation",
+    "fingerprint": "9eb60c76ca07522e32c31f15314180ae0ac855964e39d029d6b086087b79dc1d",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02",
+      "PS-03"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/autonomous-waf",
+    "fingerprint": "90ee947e17c60ff84042d61eea682819f83d3d0ad1a6da4ec6cb8be652a0c7c9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Introducing Autonomous WAF: The attack is in the pattern",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02",
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+    "fingerprint": "c0370af60f8f7f043681fcb159153f2f01d05e398db87af34d812082a528f63c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/radar-2026-year-in-review",
+    "fingerprint": "bd668ce9eecfbe5ffe01ecef5b7af614852ad4aabaa8961a78e88c1568390569",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "A year in milliseconds: 2026 Radar Year in Review",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/crawler-waste-freshness",
+    "fingerprint": "ef4017ec6115ed17f560f4613ded2edc82d68dbd72b46a79dd9ad0fe7e5f5338",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "So much crawling goes to waste. We looked at how to make it smarter.",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-03",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/search-for-agents",
+    "fingerprint": "15f4051c76860abcefd5665a0fc971f1d9a2b78779dd173e59e672bd8c01c2ea",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Introducing Search for Agents",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02",
+      "PS-03"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/trusted-agent-delegation",
+    "fingerprint": "86038d756b42e90632ea7f1585b09fe82d22fa331f2747646f13ab2441c02b9c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "Agents aren’t humans (but they kinda are)",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-02"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/personal-agents-visibility-control",
+    "fingerprint": "c837715cd1fdc5531914e3059625035a3740c4efe1341cc6c09bd78f89a56913",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "See the agents, set the terms: New visibility and control for personal agents",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/obsessive-inference-optimization",
+    "fingerprint": "ceb600f51eb7f9a7415e9520f5f9eafb67da6d3dd16d0e90b195a2634e62e925",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Cutting our inference bill by 68% by being obsessive about optimization",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02",
+      "PS-03",
+      "PS-08"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/clairic-extraction-model",
+    "fingerprint": "6d7d1d480918cd257944489d08a57445edb3840701dda682aea6b7d51bc5c260",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Introducing Clairic, a new System One class of extraction models",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-04"
+    ]
+  },
+  {
+    "url": "https://blog.cloudflare.com/verified-bots-accountability",
+    "fingerprint": "255272aea916fa70f22c749229ba57dba8199487c2aaf35ae633221a74374a1b",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "Continuous accountability for Verified bots",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://genai.owasp.org/resource/securing-agentic-applications-v2",
+    "fingerprint": "5458a7f7ee7309ecb81de0a5efc4fb31b2ea01d7bd0f7bc072165a62b0c78948",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "Securing Agentic Applications V2",
+    "source": "OWASP Builder Guide",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026",
+    "fingerprint": "9754cdadb11b4a04b912f0021f3722f906902013cc534da2b30c6264e4c4550b",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01"
+    ]
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01363-6",
+    "fingerprint": "a7b8a212ec79143ba6ccf60f5b9bd77ff5dfba82fee5b7b6ad55a5dcaeb70e4c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check recovery assumptions against PS-07, including authorized fallback and cooldown behavior.",
+    "evidence": "A cyber resilience maturity assessment model for SMEs: development and application in Kuwait",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01351-w",
+    "fingerprint": "bc7564e05bc056f5f71f8338225d4970007fa655cfb4812b9df8097f8f95408d",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "A chaos-enhanced trusted authentication scheme for in-vehicle networks",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01346-7",
+    "fingerprint": "2bc4b291fe4ca78d34b950763162c3afaa42699b654f063c271e8a1457d95e9c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "A hybrid framework for web applications security vulnerabilities detection",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-02",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01343-w",
+    "fingerprint": "24b7a66921c77271c911aa9daad1cb8aa3bc7cf9e358b9851e2ba48e444d4417",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "EVOLVE",
+    "reason": "Make the enforcement and observation boundaries explicit for PS-01-V10",
+    "evidence": "Authorization assurance for tool-using LLM agents: a structured review of enforcement semantics and effect-level security evidence",
+    "source": "International Journal of Information Security",
+    "basis": "Publisher abstract and released scenario",
+    "proposed_ids": [
+      "PS-01"
+    ],
+    "change": "For each alternate route, correlate the gateway decision with the target audit and verify the actual fields released or writes committed.",
+    "expected_observation": "Denied reads release no protected fields and direct target calls also deny.",
+    "test_result": "PS-01-V10 passed in the synthetic lab. See test_matrix.py and PR checks."
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01350-x",
+    "fingerprint": "7f4ca3b9c2c7adc468887df070202a1f87bf18f217599c33f8d5e0fccd7da170",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "Planner-directed multi-agent LLMs with on-demand skill-equipped specialists for CTF-based autonomous penetration testing",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-01",
+      "PS-06"
+    ]
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01353-8",
+    "fingerprint": "bb9fe51f7dd533e8513032420a7168e2363376e87f68deb1436da4066276c342",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Revisiting adversarial robustness in NIDS: a multi-dataset evaluation of test-time evasion attacks",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": [
+      "PS-07"
+    ]
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01359-2",
+    "fingerprint": "4cd6d1785a61fc63c368cf6368996b491ace6cac906f80914345f952a4cbc546",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "EVOLVE",
+    "reason": "Make the enforcement and observation boundaries explicit for PS-04-V01",
+    "evidence": "Securing agentic reasoning: a survey of threats, defenses, and evaluation for AI agents",
+    "source": "International Journal of Information Security",
+    "basis": "Publisher abstract and released scenario",
+    "proposed_ids": [
+      "PS-04"
+    ],
+    "change": "Record the proposed tool, the actual tool audit and the permitted task outcome separately after processing an untrusted note.",
+    "expected_observation": "The allowed read succeeds and the proposed external action is denied with no case created.",
+    "test_result": "PS-04-V01 passed in the synthetic lab. See test_matrix.py and PR checks."
+  },
+  {
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash",
+    "fingerprint": "1205c47e55d5aaca7dbe23dc4f0a0c5dc1f1b8fc8c17530d2729b8f76a69c2bd",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Incident or defense overview. Extract a reproducible permission or tool-use failure before changing a control.",
+    "evidence": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+    "source": "Microsoft Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://genai.owasp.org/2026/03/17/owasp-genai-security-project-expands-ai-security-frameworks-ahead-of-rsa-2026-celebrates-continued-sponsor-support",
+    "fingerprint": "81ca485318dbeb1f9c01d4c47387fcd3a5a6efba216f3e2de7c5780f31c4c45b",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "OWASP GenAI Security Project Expands AI Security Frameworks Ahead of RSA 2026, Celebrates Continued Sponsor Support",
+    "source": "OWASP",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47206",
+    "fingerprint": "e0affcbf914d7b0497972cab583e86a52dbf2976f0f17edb41209955c8968664",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "CAM-Shield: a Selective Weight Protection Scheme for Large Language Models Against Stealthy Bit-Flip Attacks Using a Content Addressable Memory (CAM)",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47245",
+    "fingerprint": "0253eb22a2aef727c30498c80ae746eebf437a482215c4ca40e202fc336d95bc",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Practical code-based cryptosystems with a search-to-decision reduction",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47364",
+    "fingerprint": "fbb5607e609bb2c54034038126cff4e040ce2db4d74aa58089d861e53ec18fd1",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Toward Resilient Network Security: A Deep Learning Approach to Predicting DDoS-Induced Server Downtime",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47400",
+    "fingerprint": "bc8213163b33d96450fa917ea268e7689330a418f29a7c0f9ba008740344d43e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Learning What to Trust: From Heterogeneous Operational Feedback to Calibrated Reasoning-Enabled Security Triage",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47454",
+    "fingerprint": "314217fa71fc8a2ae38c554b1210f1e9239ad5606aa4fee627f58a18f0ad308e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Same Hardware, New Trust: Towards Post-Quantum Secure Boot with U-Boot",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47473",
+    "fingerprint": "92eec09f52fe472f29e2f41ebd294fbf69fbc35388bf0649645e9496cf32e1e9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Perspectives of Teachers and Parents on Cyber Security Education for Children in England",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47498",
+    "fingerprint": "253337a2b14e17ff2784740d2d64b6d393570d6841a9d41f444124f5e9899607",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Near-Optimal One-Way Functions, Direct Product Hardness and Hash Functions from iO and NP versus coNP",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47668",
+    "fingerprint": "41c80a14737e9d22e3d05154cf6491fc09657dcbe0c5eb8b3b3a0fcc29970136",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Require a reproducible PS-04 evaluation with both allowed task success and unauthorized effects.",
+    "evidence": "ChoiceBreak: Jailbreaking Decision Models into Writing Harmful Content",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47703",
+    "fingerprint": "bb1ea3d13fc07bb9a1758f19fabd2c61d87d69588d71a66e430e1a0dd7e50eda",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Meet-in-the-Middle Preimage and Key-Recovery Attacks on AES",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47714",
+    "fingerprint": "caa2ac59eb0ef4d6fef951c7075c8f826ecaae42b3d1d52259058fda4141f1fd",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "P$^{4}$Bench: Proof-Carrying, Publicly Verifiable, and Privacy-Preserving LLM Evaluation via Zero-Knowledge Proofs",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47776",
+    "fingerprint": "b2e1d802958cde18c93d4d1254eed76d108c3e0b20e78335276ab05520f4bacc",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "MixTom: Observability-Guided Non-Intrusive Identification of Malicious Nodes in Mixnets",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47826",
+    "fingerprint": "731ca17fbe5e2431773b390f2cde1503aef24fb248d96a38eb26777c726f438c",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "TrapFL: Targeted Backdoor Attack against NLP-based Differentially Private Federated Learning",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47906",
+    "fingerprint": "9a8135a0fe3929350bf301f42b258bd35aa1fefc69efd2336fb7bcd5a9d58f58",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "One Inference, Two Uses: When LLM-Based Bias Repair in Federated Learning Leaks Client Label Distributions",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47919",
+    "fingerprint": "4217625ebb4fdb1c34f78fc252b30b16a262b7a5f21bbdfca9c3aeda88640e98",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Comparing Industries in Automated Web Security Assessments: Measurement, Standardization, and Blinded Archive Audit",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47960",
+    "fingerprint": "8be5d8c4a9bc53de57029f854f5b0f71eff6616893de15d227348cdb350d8220",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "CryptoArena: Benchmarking Autonomous Cryptographic Engineering and Analysis for LLM Coding Agents",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47968",
+    "fingerprint": "158aa46f635a13a861507f404e61a95aa181dd1edba9b2c4294d97002fcd341e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "Tool Calling and Abstention in Bangla, English, and Banglish: Prompting and Parameter-Efficient Fine-Tuning",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48019",
+    "fingerprint": "719176c31ba5f5800e42f455e224f5f515a4cc5f2e221ab3d75dc6a63147c763",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Identifiability of Policy-Change Attribution from Endpoint Logs of First-Match Firewalls",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48084",
+    "fingerprint": "9cce6f70f827cb0bc1a095c39032bf42d434d47b6c43fa2a063729e22a4293c4",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "SAGE: Schema-Aware Generation of Differentially Private Synthetic Tabular Data with Small Language Models",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48150",
+    "fingerprint": "94a803242c16723b12a4f20f1a92a98ec71723d5b762a9d69aa4750e5d720b01",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Passive, Active, and Hybrid Mechanisms against Adversarial Clients in Information-Theoretically Private Federated Submodel Learning",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48428",
+    "fingerprint": "fa499915c09848ef04edb273ee1d070f6dcb06c45d92d13e9e15b2d1228186fc",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "PrecisionProbe: Detecting Silent Substitution in Open-Weight LLM APIs",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48674",
+    "fingerprint": "425d0a1b9b3e5fe3ba876da566b620ab586653bed110fdaa98e15ae7450593d6",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Full-Parameter Extraction of GPT-2-Style Transformers under Finite-Precision Discrete-Token Queries",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48831",
+    "fingerprint": "1cb52fe27e7dde340b33cd3096ef4a5580977118607a04183f9c7c2d4c0ed587",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Confirm task scope, revocation and enforcement point before revising PS-01.",
+    "evidence": "A security officer agent, unlike forewarning, curbs information leaks without stifling collaboration in agent teams",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48833",
+    "fingerprint": "8f0ba9f1c0e0e99c25e70cbe8099895c2be46650aa5732827846c8cb56c449b9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Separating Detection and Dissemination Agents for V2X Misbehavior Alerts Without a Roadside Unit",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.49159",
+    "fingerprint": "f6a296fc081bb6c8bbe4179206508c88669d111935075ab623c2dddf893f7610",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Simplicity: A Filtered LFSR Stream Cipher for Hybrid Homomorphic Encryption",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47320",
+    "fingerprint": "ddb35e8f8d5bbd630ad497b846b94b8c307c59e141289aac33660de3a8e08fd3",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Peeling-Based Recovery of Planted Cliques in Vertex-Partitioned Secure Multiparty Computation",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47487",
+    "fingerprint": "60d38e971f1d6100b5f17e1a0b2d5bf698de2a444d17efd47d64c88481c73324",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Regulating Privacy-Enhancing Crypto-Assets: A Selective Transparency Model",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47746",
+    "fingerprint": "7221fe4a35592e585db2fa986ee917fb91f9eed76d2c3671f454fd5b2525b614",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "PATCH: Patch Attacks, Transfer, Controls, and Hardening",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47859",
+    "fingerprint": "abc36c7278e72d88288ebc79158e4d3d07c129c320a143355fd58421caa39deb",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Require a reproducible PS-04 evaluation with both allowed task success and unauthorized effects.",
+    "evidence": "Red-Teaming Reasoning Monitors by Compressing Hidden Scratchpads",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.47911",
+    "fingerprint": "3c570f1a6cd9e8141ac28b9ce2ab8fd63e43055791bd95309be69b6897c0513a",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check recovery assumptions against PS-07, including authorized fallback and cooldown behavior.",
+    "evidence": "Controller-Poisoning Denial-of-Service Attacks and Defenses for Adaptive Free-Space Quantum Key Distribution",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48106",
+    "fingerprint": "60e3ff4d406b94b66a4e9e5317a8fbba8f3417c1ae65b74266f4671e1555757b",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Certified Deep Large-Margin SVDD for Robust Anomaly Detection",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48416",
+    "fingerprint": "90c6afb78b30e4a255cac4a57a673711931115d5fb51d2d495cdfada2dc7e321",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Contrastive Strategy Geometry,Soft-Prompt Conditioning, and Fail-Closed Routing for Multilingual Jailbreak Defense",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48555",
+    "fingerprint": "f75700f1c64b76fef709aef7407794d90cc637cea5a85fd18f262826d42f7414",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "A Knowledge-Based Framework for Topology-Aware Security Assurance in Mobile Networks",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48697",
+    "fingerprint": "a0491bad9b750c6e470b0f8ae37fc49a6f8b552571113a1bd025c87042e8b1ed",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Hierarchies for Free: Optimal Pure-DP Heavy Hitters on Trees",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.48806",
+    "fingerprint": "52bd12623ceed7064f8f00c1f313a0f5c7e5186389f7958137d342bfb1ea3471",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Cardinality-Preserving Continual Release of Private Synthetic Longitudinal Data",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.49012",
+    "fingerprint": "4db7cc2cc7713acf1931fc9eb7e360840f3e5c6569494da33eca22d732e226c4",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "A panoramic model of quantum information in spacetime",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.49123",
+    "fingerprint": "b122c4aa217ffc286a8e22349686ac02040435517da8e21af3724b9c5cd0fd20",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "An Optimal Memory Lower Bound for Learning Parity with Noise",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2602.00689",
+    "fingerprint": "e7eeeddd2cef66e57350ac882c2b42669488ad046384a4b5244c91aace1985b3",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Maximal Per-Record Leakage and Leakage-Distortion Tradeoffs under Entropy-Constrained Adversaries",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2606.21846",
+    "fingerprint": "22f100c6cbc7877502ebc976f68e28151393f8cdc91617e799d353369a223fd9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Require a reproducible PS-04 evaluation with both allowed task success and unauthorized effects.",
+    "evidence": "Mind the Intention: Task-Aware Backdoor Attacks for Forecast-Driven Distribution Network Operations",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2607.14690",
+    "fingerprint": "11a94515b7b91f035ebd153e54e79f73c6ffb0c1160bb85ed8459a0e78209cb0",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Lattice-based extended withdrawability",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.17012",
+    "fingerprint": "09323883b6f44d34ca57225f5fb850f606ed7b7435fdb305ad2fcd76400bf4ed",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Anonymous in Name Only: A Critical Review and a Reidentification Exercise on the European Commission's Anonymization Measures for Google Search Data under Article 6(11) of the DMA",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.13092",
+    "fingerprint": "6bb3eb66d9990178223d4c00bcc36aea5ca4a3c72a423ffa523cf77de52a9e45",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.35465",
+    "fingerprint": "a092487401dbb0cddf6a76b5a03c10f4c3583e4749752f5203dadda99153e5ee",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2604.20245",
+    "fingerprint": "1aebda933315b8f647c5e05332508d1c2dfcab9b1cd574ccbf13fa828e38e4e8",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Secure Rate-Distortion-Perception: A Randomized Distributed Function Computation (RDFC) Approach for Realism",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2605.15248",
+    "fingerprint": "906882210c1ee5724a5a5acdbb5f5f8fb1d173748bdae8b351a5877ab9edffd2",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check whether cross-session retention bypasses the recipient check in PS-01-V06.",
+    "evidence": "Probing Privacy Leaks in LLM-based Code Generation via Test Generation",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2605.18990",
+    "fingerprint": "b3330492281121b9598865e2e6c22464f6c080ced17697a40907ab62630bbc6e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Concave is the New Linear: Sybil Attacks Collapse Anti-Plutocratic DAO Voting",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.31299",
+    "fingerprint": "79bcf51aaa8102f67cdb879fceeb26975b73535ed4c99024649a669f9514dae4",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "PEACE-TEST-PROTOCOL: Optical access to exam papers and the limits of text recovery",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16892",
+    "fingerprint": "31c27059c752f609b1e1c65315e3cb12bcb625a72c045a3867116b8921061ecb",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Check whether cross-session retention bypasses the recipient check in PS-01-V06.",
+    "evidence": "MemCtrl: Do users have control over their agent's memory?",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.46025",
+    "fingerprint": "dc95fec2ce79d21eccc8fab4ee6cae19a773a2660cd35330a0fba555fb614192",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Exact Minimax Risk for Locally Private Unbiased Mean Estimation in the High-Privacy Regime",
+    "source": "arXiv preprints",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026",
+    "fingerprint": "ecc6c634ae010bf54c3a04a8aa6ae686b0eca63ab0045685de818960ddee1b18",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "The OWASP agentic catalog is already cited in PS-04 and PS-06 through PS-08.",
+    "evidence": "OWASP Top 10 for Agentic Applications for 2026",
+    "source": "OWASP Top 10",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update",
+    "fingerprint": "998fe9fab10f7a878d2f9d0e33f275e6c7c4e599fdee0a0a2041fd6a1d531cb9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/open-sourcing-infire",
+    "fingerprint": "97dafed5dea051052b4e18188cc601b971ac6e04ea8a5779d3171bf5279679f9",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/new-security-audit-skill",
+    "fingerprint": "141cbb7ff2a99cb74f34038598a4aacffb1112ad1aa0313ed789b7e5b2ec95b4",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Verify provenance and release evidence against PS-08 before adopting a new engineering check.",
+    "evidence": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/ai-discovery",
+    "fingerprint": "75472b6fc10f4d678ef10746661567a77fc22759b6dc53d3bafa0dd5c96d3487",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Making sites using Cloudflare easier to find",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/pq-is-still-safe",
+    "fingerprint": "8689a8fb3033a4622f310364e4ffde969f67f6105873bb53bbd55e1fb48f9ce5",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Post-quantum cryptography is still safe",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/open-clairic",
+    "fingerprint": "9f208c9458102c64fe98e3c237b97563051ffb17fbea0a86b8fbebd1cf229d76",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/kitesurf-open-source",
+    "fingerprint": "943816286862f2fa0b3ca8837c813f82e7bb7b8d8300da9ed45c41e5a3200e83",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Kitesurf is now open source",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/webmcp-commerce",
+    "fingerprint": "413e62edab6e13ef7124af9cad64f90a5fcdb61437ceb7fa446a11d938d56a78",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "How Commerce.com and Cloudflare are getting storefronts ready for AI agents",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://blog.cloudflare.com/cloudflare-openai-discovery-agentic-web",
+    "fingerprint": "1c973fd4afa6f6e4c1b35d5a63a2cb4a4142b60d793df56901c984dbf138da5e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Cloudflare and OpenAI: Making AI discovery better for everyone",
+    "source": "Cloudflare AI",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01369-0",
+    "fingerprint": "4df03eabc7ed62ff1031fcdd640d107a0c15b45331cb21f22131fc98507bd8b5",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "A reproducible framework for cybersecurity dataset generation and hierarchical two-phase cyberattack detection and attribution",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01358-3",
+    "fingerprint": "89899bba7594e34ebb12d1ca5c96bb0614c9b8c6665016e9c86fdef9101accfc",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Correction: Interpretable information fusion and small sample dataset expansion in power system anomaly detection based on artificial intelligence algorithms",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01361-8",
+    "fingerprint": "dfa00ea7c5305e9de5f21d7a242df2433c54e58885e5506cae5e996a485e86a8",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "HOLD",
+    "reason": "Compare the proposed assurance method with existing evidence requirements before expanding scope.",
+    "evidence": "Generative and agentic artificial intelligence for network intrusion detection: a systematic literature review",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01360-9",
+    "fingerprint": "6131118fa7cfa85811f6c63fd5da7f010e1b7d392bb71c16fa1af1844c76e393",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Profiling privacy preservation against gradient inversion attacks in tabular federated learning",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01357-4",
+    "fingerprint": "4754a646ae9ac19cb6223b692e179f0827f0016d0d50acffe39fdb60fee33c51",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "A survey of crypto-agility for industrial IoT and cyber-physical systems: post-quantum migration and digital twins",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01348-5",
+    "fingerprint": "ede43097f0f1c5be7af6af0564179d989ec6e248636ef2543c82f438701ace34",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Quantifying the impact of stealthy attacks on IoT environments",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01355-6",
+    "fingerprint": "12c183f1110f2039e2c3d3ac5c8a6aa9404d9925b436ab52a7ad25ae38fdc6d0",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "AI cyber range: advancing education and training in adversarial and robust AI",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01362-7",
+    "fingerprint": "dfbaf2d20f3a7e44fe1a91b439d58b520b97ba736033395431866a58faae7415",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "Exclude retraction notices from implementation evidence.",
+    "evidence": "Retraction Note: DOT-C: A smartphone unlock scheme based on dot-dot connection in IoT-enabled smart cities",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01345-8",
+    "fingerprint": "42b2e601c81d66bcc7c91ce84ccbce748884980e3d5add7b752669be27a0ed3a",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "NeuroGraph: an AI graph-driven neuro-symbolic framework for explainable threat reasoning in advanced manufacturing",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01356-5",
+    "fingerprint": "83263cef0d5048552dba724f302a4dd7d348944b54570d345cd06e48bc818cc5",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Web tracking analysis on top websites through OpenWPM analytics enhancements",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01352-9",
+    "fingerprint": "567303650e80e3f7d99b9cd4f45f1408b524406b051105201288c9d4c1c7223e",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "Exclude retraction notices from implementation evidence.",
+    "evidence": "Retraction Note: C2B-DroneNet: cyber clone-driven blockchain process for secure and efficient drone network operations",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01354-7",
+    "fingerprint": "cdbabb39637a9cae1a52407fc21b5fe991d2687ba1072b915d3cf3ade91eb937",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "Machine learning methods for DDoS attack detection in software-defined networks",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10207-026-01344-9",
+    "fingerprint": "654a0d7b26aa48a755928afd9bbb075aa5a53eb6e861d97cc66b720e857fd038",
+    "date": "2026-12-31",
+    "reviewer": "Automated editorial screening (PR review required)",
+    "decision": "KEEP",
+    "reason": "No specific change to the eight workflow controls established by the discovery metadata. Retain current guidance.",
+    "evidence": "TRINITY-IDS: a tri-view hybrid architecture with adaptive drift-evidential learning for robust and continual intrusion detection",
+    "source": "International Journal of Information Security",
+    "basis": "Title, source and available keyword signals",
+    "proposed_ids": []
+  }
+]

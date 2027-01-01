@@ -1,0 +1,21 @@
+name: AI Security MVP Tests
+on:
+  pull_request:
+    paths:
+      - 'ai-security/**'
+      - '.github/workflows/ai-security-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run security guide regression tests
+        run: python -m unittest discover -s ai-security -p 'test_*.py' -v
+      - name: Check all eight selections in Chrome
+        run: python ai-security/browser_check.py

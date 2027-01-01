@@ -1,0 +1,4 @@
+__pycache__/
+research_state.json
+research_review.json
+workflow_status.json
