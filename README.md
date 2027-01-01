@@ -2,6 +2,8 @@
 
 > Policy-first AI systems for regulated domains — design, implementation, and governance in one platform.
 
+**[Open the AI Security Guide](https://jk1224-23.github.io/ai-starter-kit/ai-security/)** · Describe a task, review its risks and download a security checklist.
+
 ---
 
 ## The Problem This Solves
@@ -27,7 +29,12 @@ The LLM is not trusted to make decisions about what it can do. A policy engine d
 
 ## AI Security Field Guide
 
-[Start with a security problem](ai-security/README.md) · [Browse eight risks and controls](ai-security/PROBLEM_STATEMENTS.md) · [Try the healthcare walkthrough](ai-security/README.md#ps-01-walkthrough)
+Try “buy a book” in the guided assessment, or explore how a healthcare assistant handles patient access.
+
+- [Start the guided assessment](https://jk1224-23.github.io/ai-starter-kit/ai-security/#assessment)
+- [Try the healthcare walkthrough](https://jk1224-23.github.io/ai-starter-kit/ai-security/#health)
+- [Browse eight risks and controls](https://jk1224-23.github.io/ai-starter-kit/ai-security/#identify)
+- [Download review templates](https://jk1224-23.github.io/ai-starter-kit/ai-security/#resources)
 
 ## The Platform
 
@@ -128,7 +135,8 @@ Best for: Engineering teams, architects, and PMs standardizing how AI participat
 
 | Topic | Where |
 |-------|-------|
-| Agent patterns (visual) | Agents, Layer by Layer |
+| Agent patterns (visual) | [Agents, Layer by Layer](https://jk1224-23.github.io/agents-layer-by-layer/) |
+| AI security assessment | [AI Security Guide](https://jk1224-23.github.io/ai-starter-kit/ai-security/) |
 | Bounded autonomy | [ai-reference-architecture/04-agent-patterns/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/04-agent-patterns) |
 | HITL gates by risk tier | [ai-reference-architecture](https://github.com/jk1224-23/ai-reference-architecture/blob/main/04-agent-patterns/human-in-the-loop.md) |
 | Policy enforcement | [ai-reference-architecture/02-governance/](https://github.com/jk1224-23/ai-reference-architecture/tree/main/02-governance) |
