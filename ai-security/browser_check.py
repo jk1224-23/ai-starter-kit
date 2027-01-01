@@ -32,6 +32,22 @@ window.onload = () => {
  by('risk').selectedIndex=1;
  by('show').click();
  check(by('tag').textContent==='PS-02','manual override');
+ by('goal').value='buy a book';
+ by('begin').click();
+ by('generate').click();
+ check(by('findings').children.length===7 && by('findings').textContent.includes('$100'),'book plan');
+ check(doc.documentElement.scrollWidth<=frame.clientWidth,'assessment overflow');
+ by('revise').click();
+ by('q1').value='N';
+ by('q1').dispatchEvent(new Event('input'));
+ check(by('q2').parentElement.style.display==='none','adaptive retry');
+ by('generate').click();
+ check(!by('findings').textContent.includes('PS-03'),'hidden retry');
+ by('restart').click();
+ by('goal').value='Water the greenhouse';
+ by('begin').click();
+ by('generate').click();
+ check(by('why').textContent.includes('8 capabilities to confirm'),'unknown task');
  const svg=doc.querySelector('svg').getBoundingClientRect();
  for(const t of doc.querySelectorAll('svg text')){
    const r=t.getBoundingClientRect();

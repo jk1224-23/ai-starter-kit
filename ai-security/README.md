@@ -4,7 +4,7 @@
 
 [How to use the guide](HOW_TO_USE.md) · [Eight problems](PROBLEM_STATEMENTS.md) · [Research loop](HOW_TO_USE.md#research-review)
 
-Open [index.html](index.html) locally in a browser. GitHub shows its source. Enter a synthetic description, choose a suggested problem, then select **Show controls and tests**. The guide works offline. The research panel checks public GitHub Actions metadata on load, when returning to the tab and every ten minutes while visible. It sends no scenario inputs. Cached figures or the bundled dated snapshot remain available offline. Keyword matches are prompts for review and may miss related problems.
+Open [index.html](index.html) locally in a browser. GitHub shows its source. Type **buy a book**, confirm the example answers and select **Show my plan**. Download the text assessment or open a risk to see its owners and tests. Use **Browse all 8 risks** to skip the assessment. The guide works offline. The research panel checks public GitHub Actions metadata on load, when returning to the tab and every ten minutes while visible. It sends no scenario inputs. Cached figures or the bundled dated snapshot remain available offline. Keyword matches are prompts for review and may miss related problems.
 
 ```mermaid
 flowchart TD
