@@ -8,7 +8,7 @@ Found a broken link, confusing explanation, or missing pattern?
 
 - **Open an issue** in the relevant repo describing the problem
 - **Be specific:** Link to the page, quote the confusing text, explain what's unclear
-- **All four repos accept issues:** agentlens, ai-reference-architecture, ai-reference-implementation, js-reference-architecture
+- **Repositories that accept issues** — [Agents, Layer by Layer](https://github.com/jk1224-23/agents-layer-by-layer), ai-reference-architecture, ai-reference-implementation, js-reference-architecture
 
 ## Discussions
 
